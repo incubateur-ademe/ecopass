@@ -91,6 +91,6 @@ export async function GET(req: NextRequest) {
   const response = NextResponse.json({ description: "Nombre de références produits déposées", stats })
   response.headers.set("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=86400")
 
-  console.log(`[GET] /api/stats - Completed - stats count: ${stats.length}`)
+  console.log("[GET] /api/stats - Completed - stats count:", stats.length)
   return response
 }

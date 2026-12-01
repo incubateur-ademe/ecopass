@@ -39,7 +39,7 @@ export async function GET(req: Request) {
         }))
         .sort((a, b) => a.name.localeCompare(b.name)),
     })
-    console.log(`[GET] /api/organisation - Completed`)
+    console.log("[GET] /api/organisation - Completed")
   } catch (error) {
     console.error(`[GET] /api/organisation - Error:`, error)
     return NextResponse.json({ error: "Internal server error" }, { status: 500 })

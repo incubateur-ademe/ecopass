@@ -41,7 +41,12 @@ export const createUserAndOrganization = async (
 ) => {
   try {
     console.log(
-      `[createUserAndOrganization] Starting - email: ${email}, organization: ${organizationName}, type: ${organizationType}`,
+      "[createUserAndOrganization] Starting - email:",
+      email,
+      "organization:",
+      organizationName,
+      "type:",
+      organizationType,
     )
     const session = await auth()
     if (!session || !session.user || !canAccessAdminSpace(session.user.role)) {
@@ -172,7 +177,7 @@ export const createUser = async (email: string) => {
     }
     await sendPassword(email.toLowerCase(), user.accounts[0].id, true)
 
-    console.log(`[createUserAndOrganization] Completed - user: ${user.id}`)
+    console.log("[createUserAndOrganization] Completed - user:", user.id)
     return {
       success: true,
       message: "Utilisateur créé avec succès et email de bienvenue envoyé",
@@ -189,7 +194,7 @@ export const changeOrganizationSettings = async (
   organizationId: string,
   settings: { type?: OrganizationType; noGTIN?: boolean },
 ) => {
-  console.log(`[changeOrganizationSettings] Starting - organizationId: ${organizationId}, settings:`, settings)
+  console.log("[changeOrganizationSettings] Starting - organizationId:", organizationId, "settings:", settings)
   const session = await auth()
   if (!session || !session.user || !canAccessAdminSpace(session.user.role)) {
     return { error: "Unauthorized" }
@@ -205,12 +210,12 @@ export const changeOrganizationSettings = async (
           : false,
     },
   })
-  console.log(`[changeOrganizationSettings] Completed - organizationId: ${organizationId}`)
+  console.log("[changeOrganizationSettings] Completed - organizationId:", organizationId)
   return result
 }
 
 export const changeBrandSettings = async (brandId: string, settings: { noGTIN: boolean }) => {
-  console.log(`[changeBrandSettings] Starting - brandId: ${brandId}, settings:`, settings)
+  console.log("[changeBrandSettings] Starting - brandId:", brandId, "settings:", settings)
   const session = await auth()
   if (!session || !session.user || !canAccessAdminSpace(session.user.role)) {
     return { error: "Unauthorized" }
@@ -222,7 +227,7 @@ export const changeBrandSettings = async (brandId: string, settings: { noGTIN: b
       noGTIN: settings.noGTIN,
     },
   })
-  console.log(`[changeBrandSettings] Completed - brandId: ${brandId}`)
+  console.log("[changeBrandSettings] Completed - brandId:", brandId)
   return result
 }
 
@@ -289,7 +294,7 @@ export const changeOrganizationMemberRole = async (
 }
 
 export const changeMemberRole = async (memberId: string, role: UserRole) => {
-  console.log(`[changeMemberRole] Starting - memberId: ${memberId}, role:`, role)
+  console.log("[changeMemberRole] Starting - memberId:", memberId, "role:", role)
   try {
     const session = await auth()
     if (!session || !session.user || session.user.role !== UserRole.ADMIN) {
@@ -303,7 +308,7 @@ export const changeMemberRole = async (memberId: string, role: UserRole) => {
         tokenVersion: { increment: 1 },
       },
     })
-    console.log(`[changeMemberRole] Completed - memberId: ${memberId}, role:`, role)
+    console.log("[changeMemberRole] Completed - memberId:", memberId, "role:", role)
     return true
   } catch {
     return { error: "Erreur lors de la mise à jour des droits" }

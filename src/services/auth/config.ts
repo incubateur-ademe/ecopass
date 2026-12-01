@@ -89,7 +89,13 @@ export const authOptions = {
           throw new Error("Invalid credentials")
         }
 
-        return { email: user.email || "", id: user.id, role: user.role || undefined, type: user.type }
+        return {
+          email: user.email || "",
+          id: user.id,
+          role: user.role || undefined,
+          type: user.type,
+          tokenVersion: user.tokenVersion,
+        }
       },
     }),
     {

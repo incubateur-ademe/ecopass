@@ -50,7 +50,7 @@ export async function GET(req: Request) {
     })
   }
 
-  console.log(`[GET] /api/produits/tous - page: ${page}, size: ${size}, total: ${total}`)
+  console.log("[GET] /api/produits/tous - page:", page, "size:", size, "total:", total)
   const products = await prismaClient.product.findMany({
     where: {
       status: "Done",
