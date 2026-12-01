@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken"
 
 export const getMetabaseToken = (type: "question" | "dashboard", id: number) => {
-  console.log(`[getMetabaseToken] Starting - type: ${type}, id: ${id}`)
+  console.log("[getMetabaseToken] Starting - type:", type, "id:", id)
   const payload = {
     resource: { [type]: id },
     params: {},

@@ -97,7 +97,7 @@ export const exportOrganizationsData = async () => {
 }
 
 export const searchOrganizationsAndBrands = async (query: string) => {
-  console.log(`[searchOrganizationsAndBrands] Starting - query: ${query}`)
+  console.log("[searchOrganizationsAndBrands] Starting - query:", query)
   if (!query || query.trim().length === 0) {
     return { organizations: [], brands: [] }
   }
