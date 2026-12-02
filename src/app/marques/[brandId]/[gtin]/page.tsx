@@ -35,25 +35,27 @@ const ProductPage = async (props: Props) => {
       <StartDsfrOnHydration />
       {product ? (
         <Product
+          userId={session?.user?.id}
           product={product}
           gtin={params.gtin}
           isPro={!!session}
           brandId={params.brandId}
           breadCrumbs={{
             currentPageLabel: product.internalReference,
-            segments: canViewAsDgccrf(role)
-              ? [
-                  { linkProps: { href: "/" }, label: "Accueil" },
-                  {
-                    linkProps: { href: `/organisations/${product.brand?.organization?.id}` },
-                    label: `Organisation - ${product.brand?.organization?.displayName}`,
-                  },
-                  { linkProps: { href: `/marques/${product.brand?.id}` }, label: `Marque - ${product.brand?.name}` },
-                ]
-              : [
-                  { linkProps: { href: "/" }, label: "Accueil" },
-                  { linkProps: { href: `/marques/${product.brand?.id}` }, label: `Marque - ${product.brand?.name}` },
-                ],
+            segments:
+              canViewAsDgccrf(role) && product.brand?.organization
+                ? [
+                    { linkProps: { href: "/" }, label: "Accueil" },
+                    {
+                      linkProps: { href: `/organisations/${product.brand.organization.id}` },
+                      label: `Organisation - ${product.brand.organization.displayName}`,
+                    },
+                    { linkProps: { href: `/marques/${product.brand?.id}` }, label: `Marque - ${product.brand.name}` },
+                  ]
+                : [
+                    { linkProps: { href: "/" }, label: "Accueil" },
+                    { linkProps: { href: `/marques/${product.brand?.id}` }, label: `Marque - ${product.brand?.name}` },
+                  ],
           }}
         />
       ) : (
