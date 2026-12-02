@@ -47,26 +47,27 @@ const OldProductPage = async (props: Props) => {
           brandId={params.brandId}
           breadCrumbs={{
             currentPageLabel: oldProduct.internalReference,
-            segments: canViewAsDgccrf(role)
-              ? [
-                  { linkProps: { href: "/" }, label: "Accueil" },
-                  {
-                    linkProps: { href: `/organisations/${oldProduct.brand?.organization?.id}` },
-                    label: `Organisation - ${oldProduct.brand?.organization?.displayName}`,
-                  },
-                  {
-                    linkProps: { href: `/marques/${oldProduct.brand?.id}` },
-                    label: `Marque - ${oldProduct.brand?.name}`,
-                  },
-                ]
-              : [
-                  { linkProps: { href: "/" }, label: "Accueil" },
-                  { linkProps: { href: "/marques" }, label: "Marques" },
-                  {
-                    linkProps: { href: `/marques/${oldProduct.brand?.id}` },
-                    label: `Marque - ${oldProduct.brand?.name}`,
-                  },
-                ],
+            segments:
+              canViewAsDgccrf(role) && oldProduct.brand?.organization
+                ? [
+                    { linkProps: { href: "/" }, label: "Accueil" },
+                    {
+                      linkProps: { href: `/organisations/${oldProduct.brand.organization.id}` },
+                      label: `Organisation - ${oldProduct.brand.organization.displayName}`,
+                    },
+                    {
+                      linkProps: { href: `/marques/${oldProduct.brand.id}` },
+                      label: `Marque - ${oldProduct.brand.name}`,
+                    },
+                  ]
+                : [
+                    { linkProps: { href: "/" }, label: "Accueil" },
+                    { linkProps: { href: "/marques" }, label: "Marques" },
+                    {
+                      linkProps: { href: `/marques/${oldProduct.brand?.id}` },
+                      label: `Marque - ${oldProduct.brand?.name}`,
+                    },
+                  ],
           }}
         />
       ) : (
