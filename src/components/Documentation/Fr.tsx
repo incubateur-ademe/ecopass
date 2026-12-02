@@ -88,7 +88,7 @@ const Fr = () => {
         </li>
         <li>
           <p>
-            <b>Masse (en kg)</b> : masse du produit fini, en kilogrammes (min : 0,01 kg).
+            <b>Masse (en kg)</b> : masse du produit fini, en kilogrammes (doit être strictement positive).
           </p>
         </li>
         <li>

@@ -39,7 +39,7 @@ const informationValidation = z.object({
   fading: z.boolean({ message: "Délavage doit valoir 'Oui' ou 'Non'" }).optional(),
   mass: z
     .number({ message: "Le poids est obligatoire" })
-    .min(0.01, "La masse doit être supérieure à 0,01 kg")
+    .gt(0, "La masse doit être strictement positive")
     .max(10, "La masse doit être inférieure ou égale à 10 kg"),
   countryDyeing: z.enum(Country, { message: "Origine de l'ennoblissement/impression invalide" }).optional(),
   countryFabric: z.enum(Country, { message: "Origine de tissage/tricotage invalide" }).optional(),
