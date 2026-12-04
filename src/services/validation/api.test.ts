@@ -124,9 +124,15 @@ describe("productAPIValidation", () => {
     ])
   })
 
-  it("does not allow product with mass < 0.01", () => {
+  it("does not allow product with mass < 0", () => {
+    expectZodValidationToFail(productAPIValidation, validProduct, { mass: -1 }, [
+      { path: ["mass"], message: "Too small: expected number to be >0" },
+    ])
+  })
+
+  it("does not allow product with mass = 0", () => {
     expectZodValidationToFail(productAPIValidation, validProduct, { mass: 0 }, [
-      { path: ["mass"], message: "Too small: expected number to be >=0.01" },
+      { path: ["mass"], message: "Too small: expected number to be >0" },
     ])
   })
 
@@ -575,12 +581,21 @@ describe("productsAPIValidation", () => {
     )
   })
 
-  it("does not allow products with mass < 0.01", () => {
+  it("does not allow products with mass < 0", () => {
     expectZodValidationToFail(
       productsAPIValidation,
       validProducts,
-      { products: [validProductBase, { ...validProductBase, mass: 0.001 }] },
-      [{ path: ["products", "1", "mass"], message: "Too small: expected number to be >=0.01" }],
+      { products: [validProductBase, { ...validProductBase, mass: -1 }] },
+      [{ path: ["products", "1", "mass"], message: "Too small: expected number to be >0" }],
+    )
+  })
+
+  it("does not allow products with mass = 0", () => {
+    expectZodValidationToFail(
+      productsAPIValidation,
+      validProducts,
+      { products: [validProductBase, { ...validProductBase, mass: 0 }] },
+      [{ path: ["products", "1", "mass"], message: "Too small: expected number to be >0" }],
     )
   })
 

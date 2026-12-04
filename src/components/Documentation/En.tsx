@@ -88,7 +88,7 @@ const En = () => {
         </li>
         <li>
           <p>
-            <b>Masse (en kg)</b>: mass of the finished product, in kilograms (min: 0.01 kg).
+            <b>Masse (en kg)</b>: mass of the finished product, in kilograms (must be strictly greater than 0).
           </p>
         </li>
         <li>
