@@ -171,7 +171,7 @@ describe("productValidation", () => {
     )
   })
 
-  it("does not allow product with mass < 0.01", () => {
+  it("does not allow product with mass < 0", () => {
     expectZodValidationToFail(
       productValidation,
       validProduct,
@@ -179,11 +179,27 @@ describe("productValidation", () => {
         informations: [
           {
             ...validProduct.informations[0],
-            mass: 0.009,
+            mass: -1,
           },
         ],
       },
-      [{ path: ["informations", "0", "mass"], message: "La masse doit être supérieure à 0,01 kg" }],
+      [{ path: ["informations", "0", "mass"], message: "La masse doit être strictement positive" }],
+    )
+  })
+
+  it("does not allow product with mass = 0", () => {
+    expectZodValidationToFail(
+      productValidation,
+      validProduct,
+      {
+        informations: [
+          {
+            ...validProduct.informations[0],
+            mass: 0,
+          },
+        ],
+      },
+      [{ path: ["informations", "0", "mass"], message: "La masse doit être strictement positive" }],
     )
   })
 

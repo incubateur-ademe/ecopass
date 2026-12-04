@@ -1140,7 +1140,7 @@
           "mass": {
             "type": "number",
             "description": "Masse du produit fini, en kilogrammes",
-            "minimum": 0.01,
+            "exclusiveMinimum": 0,
             "example": 0.17
           },
           "product": {
@@ -1339,7 +1339,7 @@
                 "mass": {
                   "type": "number",
                   "description": "Masse du produit fini, en kilogrammes",
-                  "minimum": 0.01,
+                  "exclusiveMinimum": 0,
                   "example": 0.17
                 },
                 "product": {
@@ -1542,7 +1542,7 @@
                 "mass": {
                   "type": "number",
                   "description": "Masse du composant, en kilogrammes",
-                  "minimum": 0.01,
+                  "exclusiveMinimum": 0,
                   "example": 0.17
                 },
                 "materials": {
