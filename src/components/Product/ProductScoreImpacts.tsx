@@ -1,14 +1,13 @@
 import styles from "./ProductScoreImpacts.module.css"
-import Table from "../Table/Table"
 import Badge from "@codegouvfr/react-dsfr/Badge"
 import { impactCategories, ponderations } from "../../utils/product/impacts"
 import Image from "next/image"
-import ProductLifeCycleImpacts from "./ProductLifeCycleImpacts"
 import OtherTool from "./OtherTool"
-import InfoTriScript from "./InfoTriScript"
 import ImpactCo2Script from "./ImpactCo2Script"
 import classNames from "classnames"
 import { MeanScores } from "../../db/score"
+import { Accordion } from "@codegouvfr/react-dsfr/Accordion"
+import InfoTriScript from "./InfoTriScript"
 
 const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: boolean }) => {
   const calculateImpactValue = (key: string, base: number, ponderation: number) => {
@@ -18,46 +17,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
 
   return (
     <>
-      {score.materials !== null && score.materials > 0 && (
-        <>
-          <h2>Quels sont les impacts au fil du cycle de vie du produit ?</h2>
-          <p className='fr-mb-4w'>
-            L’ensemble des étapes du cycle de vie d'un produit textile sont modélisées dans le calculateur, de la
-            production des matières premières à sa fin de vie. Le niveau d’analyse de chaque étape est lié à sa
-            contribution à l’impact environnemental global du produit et de la maîtrise des paramètres par le metteur en
-            marché (ex : consommation d'électricité du procédé de filature).
-          </p>
-          <ProductLifeCycleImpacts score={score} />
-          <div className={classNames("fr-mb-8w", styles.otherTool)}>
-            {isPro ? (
-              <OtherTool
-                title="Ajouter l'Info-tri sur vos pages produits en ligne"
-                subTitle='Configurez le widget Info-tri et ajoutez-le à vos plateformes e‑commerce.'
-                buttonLabel='Intégrer'
-                buttonLink='https://quefairedemesdechets.ademe.fr/nos-outils/integrer-info-tri/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
-                <InfoTriScript />
-              </OtherTool>
-            ) : (
-              <OtherTool
-                title='Que faire de ce produit en fin de cycle de vie ?'
-                subTitle='Réparation, réemploi, recyclage : trouvez où lui donner une seconde vie près de chez vous.'
-                linkLabel='En savoir + sur Info-tri'
-                link='https://quefairedemesdechets.ademe.fr/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
-                <InfoTriScript />
-              </OtherTool>
-            )}
-          </div>
-        </>
-      )}
-      <h2>Quels sont les impacts de ce produit sur l’environnement ?</h2>
-      <p className='fr-mb-4w'>
-        La conception d’un vêtement a des impacts sur l’environnement, tels que le changement climatique, la
-        consommation d’eau, l’utilisation des sols et des ressources. Le tableau ci-dessous, issu des méthodes
-        d’empreinte environnementale des produits (EEP) et d’empreinte environnementale des organisations (EEO) vous
-        détaille ces impacts sur{" "}
-        {Object.values(impactCategories).reduce((acc, category) => acc + category.impacts.length, 0)} catégories.
-      </p>
-      <div className='fr-mb-8w'>
+      <div className='fr-accordions-group fr-mb-8w'>
         {Object.entries(impactCategories).map(([categoryKey, category]) => {
           const impacts = category.impacts
             .map((impact) => {
@@ -73,12 +33,14 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
               }
             })
             .filter((impact) => impact.baseValue > 0)
+          const total = impacts.reduce((acc, impact) => acc + impact.value, 0)
+          const percentage = (total / (score.score || 1)) * 100
           return (
-            <div key={categoryKey} className={styles.category}>
-              <Table
-                className='fr-mb-0'
-                caption={
-                  <>
+            <Accordion
+              key={categoryKey}
+              label={
+                <>
+                  <div className={styles.category}>
                     <Image
                       className={styles.categoryIcon}
                       src={`/images/scores/${category.icon}.svg`}
@@ -87,23 +49,38 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
                       height={60}
                     />
                     {category.label}
-                  </>
-                }
-                fixed
-                headers={["Nom", "Valeur", "Pourcentage", "Définition"]}
-                data={[
-                  ...impacts.map((impact) => [
-                    impact.label,
-                    <Badge key={impact.label} severity='info' noIcon>
-                      {Math.round(impact.value)} pts
-                    </Badge>,
-                    <Badge key={impact.label} severity='info' noIcon>
-                      {((impact.value / (score.score || 1)) * 100).toFixed(2)}%
-                    </Badge>,
-                    impact.definition,
-                  ]),
-                ]}
-              />
+                  </div>
+                  <div
+                    className={styles.bar}
+                    role='progressbar'
+                    aria-label={`${category.label} : ${percentage.toFixed(2)}% du score total`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.min(Math.max(percentage, 0), 100)}>
+                    <span className={styles.barFill} style={{ width: `${Math.min(Math.max(percentage, 0), 100)}%` }} />
+                  </div>
+                  <div className={styles.badge}>
+                    <Badge severity='info' noIcon>
+                      {percentage.toFixed(2)}%
+                    </Badge>
+                  </div>
+                </>
+              }>
+              <div className={styles.impacts}>
+                {impacts.map((impact) => (
+                  <div key={impact.key} className={styles.impact}>
+                    <div className={styles.impactBadge}>
+                      <Badge key={impact.label} severity='info' noIcon>
+                        {Math.round(impact.value)} pts
+                      </Badge>
+                    </div>
+                    <div>
+                      <p className={styles.impactTitle}>{impact.label}</p>
+                      <p>{impact.definition}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
               {categoryKey === "climat" && (
                 <div className={classNames("fr-mt-4w", styles.otherTool)}>
                   {isPro ? (
@@ -130,9 +107,28 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
                   )}
                 </div>
               )}
-            </div>
+            </Accordion>
           )
         })}
+      </div>
+      <div className={styles.otherTool}>
+        {isPro ? (
+          <OtherTool
+            title="Ajouter l'Info-tri sur vos pages produits en ligne"
+            subTitle='Configurez le widget Info-tri et ajoutez-le à vos plateformes e‑commerce.'
+            buttonLabel='Intégrer'
+            buttonLink='https://quefairedemesdechets.ademe.fr/nos-outils/integrer-info-tri/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
+            <InfoTriScript />
+          </OtherTool>
+        ) : (
+          <OtherTool
+            title='Que faire de ce produit en fin de cycle de vie ?'
+            subTitle='Réparation, réemploi, recyclage : trouvez où lui donner une seconde vie près de chez vous.'
+            linkLabel='En savoir + sur Info-tri'
+            link='https://quefairedemesdechets.ademe.fr/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
+            <InfoTriScript />
+          </OtherTool>
+        )}
       </div>
     </>
   )

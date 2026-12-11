@@ -28,7 +28,6 @@ const ProductPage = async (props: Props) => {
   const session = await tryAndGetSession(false, false)
   const params = await props.params
   const product = await getProductWithScore(params.gtin)
-
   return (
     <>
       <StartDsfrOnHydration />

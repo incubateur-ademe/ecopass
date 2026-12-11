@@ -1,0 +1,197 @@
+.animatedContainer,
+.container {
+  margin: auto;
+  position: relative;
+  font-size: initial;
+  border-radius: 8px;
+  border: 2px solid black;
+  display: flex;
+  width: fit-content;
+  line-height: 1.25em;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.06);
+}
+
+.animatedContainer {
+  border-radius: 8px 0 0 8px;
+}
+
+.all,
+.left,
+.top {
+  display: flex;
+  align-items: center;
+  border-radius: 6px 0 0 6px;
+  background-color: black;
+  color: white;
+  white-space: nowrap;
+}
+
+.all {
+  border-radius: 6px;
+}
+
+.left {
+  border-right: 2px solid black;
+  img {
+    margin: 0.5rem 0;
+    transform: translateX(-50%);
+  }
+}
+
+.top {
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid black;
+  img {
+    margin: 0.5rem 0;
+    transform: translateX(-50%);
+  }
+}
+
+.leftContent {
+  padding: 0.75em 1.25em 0.75em 0.25em;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.points {
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+.rightColumn,
+.right {
+  position: relative;
+  border-radius: 0 6px 6px 0;
+  background-color: white;
+  color: #161616;
+}
+
+.rightColumn {
+  border-radius: 0 0 6px 6px;
+}
+
+.rightContent {
+  overflow: hidden;
+  height: 100%;
+}
+
+.animatedEqualColumn,
+.animatedEqual,
+.equalColumn,
+.equal {
+  z-index: 2;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  border-radius: 50%;
+  background-color: white;
+  color: black;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 1rem;
+  width: 1rem;
+
+  svg {
+    width: 0.75em;
+    height: 0.75em;
+  }
+}
+
+.equalColumn,
+.equal {
+  border: 2px solid black;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.animatedEqualColumn,
+.equalColumn {
+  top: 0;
+  left: 1.5em;
+  transform: translateY(-50%);
+}
+
+.value {
+  font-size: 1.5em;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.animatedComparisons {
+  display: grid;
+}
+
+.comparisonsColumn,
+.comparisons {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.comparisonsColumn {
+  flex-direction: column;
+}
+
+.comparison,
+.visibleAnimatedComparison,
+.animatedComparison {
+  padding: 0.75em 1.25em;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.comparison:not(:last-child) {
+  border-right: 2px solid black;
+}
+
+.visibleAnimatedComparison,
+.animatedComparison {
+  grid-column: 1;
+  grid-row: 1;
+  width: max-content;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 1000ms ease-in-out;
+  margin-left: -10px;
+  margin-right: 10px;
+}
+
+.visibleAnimatedComparison {
+  margin-left: 0;
+  margin-right: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.empty {
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.33em;
+  max-width: 10.375rem;
+}
+
+.progressBarColumn,
+.progressBar {
+  position: absolute;
+  height: 1.5em;
+  width: 1.5em;
+  border-radius: 50%;
+}
+
+.progressBarColumn {
+  top: 0;
+  left: 1.25em;
+  transform: translateY(-50%);
+}
+
+.progressBar {
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}

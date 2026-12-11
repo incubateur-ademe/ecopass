@@ -1,0 +1,45 @@
+.container {
+  font-size: initial;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 0.5em;
+  text-align: left;
+}
+
+.emoji {
+  height: 3em;
+  width: 3em;
+
+  img {
+    margin: 0;
+    max-width: 3em;
+    height: 3em;
+    width: 3em;
+    border: none;
+    padding: 0;
+  }
+}
+
+.label {
+  color: #161616;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1em;
+  margin: 0;
+}
+
+.equivalentValue {
+  font-size: 1.5em;
+  line-height: 1.2;
+  font-weight: 800;
+  color: black;
+}
+
+.text {
+  margin: 0;
+
+  span {
+    display: block;
+  }
+}

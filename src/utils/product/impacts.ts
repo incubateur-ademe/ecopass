@@ -51,22 +51,22 @@ export const impactCategories = {
       {
         key: "ldu" as const,
         definition:
-          "Mesure de l'évolution de la qualité des sols (production biotique, résistance à l'érosion, filtration mécanique). Cet indicateur n'a pas de dimension, il se mesure en Points ('Pt').",
+          "Occupation et transformation des surfaces terrestres par les activités humaines, pouvant entraîner la dégradation des écosystèmes et la perte de biodiversité.",
       },
       {
         key: "fru" as const,
         definition:
-          "Indicateur de l'épuisement des ressources naturelles en combustibles fossiles (gaz, charbon, pétrole).",
+          "Consommation de ressources non renouvelables (pétrole, charbon, gaz naturel) pour produire de l’énergie ou des biens.",
       },
       {
         key: "mru" as const,
         definition:
-          "Indicateur de l'épuisement des ressources naturelles non fossiles. Il se mesure en kg d'équivalent d'antimoine ('Sb') (élément métallique).",
+          "Extraction et consommation de ressources minérales et de métaux, pouvant entraîner leur raréfaction et la dégradation des milieux naturels.",
       },
       {
         key: "wtu" as const,
         definition:
-          "Indicateur de la consommation d'eau et son épuisement dans certaines régions. À ce stade, elle n'est prise en compte que pour l'étape “Matière & Filature”. Cet indicateur se mesure en mètre cube ('m³') d'eau consommé.",
+          "- Consommation d’eau douce pour les activités humaines, pouvant réduire sa disponibilité pour les écosystèmes et les populations.",
       },
     ],
   },
@@ -77,42 +77,42 @@ export const impactCategories = {
       {
         key: "etf" as const,
         definition:
-          "Indicateur d'écotoxicité pour écosystèmes aquatiques d'eau douce. Cet indicateur se mesure en Comparative Toxic Unit for ecosystems (CTUe). Cet indicateur est corrigé.",
+          "Pollution des milieux aquatiques par des substances toxiques susceptibles de nuire aux organismes vivant en eau douce.",
       },
       {
         key: "ior" as const,
         definition:
-          "Indicateur correspondant aux dommages pour la santé humaine et les écosystèmes liés aux émissions de radionucléides. Il se mesure en kilobecquerel d'équivalent 'Uranium 235'.",
+          "Exposition des êtres vivants et de l’environnement à des rayonnements capables d’altérer les cellules et les organismes.",
       },
       {
         key: "acd" as const,
         definition:
-          "Indicateur de l'acidification potentielle des sols et des eaux due à la libération de gaz tels que les oxydes d'azote et les oxydes de soufre. Cet indicateur se mesure en mol (quantité de matière) d'équivalent d'ions hydrogène (H+).",
+          "Augmentation de l’acidité des sols et des milieux aquatiques, principalement due aux émissions de polluants atmosphériques.",
       },
       {
         key: "tre" as const,
         definition:
-          "Comme dans l'eau, l'eutrophisation terrestre correspond à un enrichissement excessif du milieu, en azote en particulier, conduisant a un déséquilibre et un  appauvrissement de l'écosystème. Ceci concerne principalement les sols  agricoles.",
+          "Accumulation excessive de nutriments dans les sols, notamment l’azote, pouvant perturber l’équilibre des écosystèmes.",
       },
       {
         key: "fwe" as const,
         definition:
-          "Indicateur correspondant à un enrichissement excessif des milieux naturels en nutriments, ce qui conduit à une prolifération et une asphyxie (zone morte). C'est ce phénomène qui est à l'origine des algues vertes. On peut le retrouver en rivière et en lac également. Cet indicateur se mesure en kg d'équivalent Phosphore ('P'), le phosphore étant l'un des éléments responsables de l'eutrophisation des eaux douces.",
+          "Enrichissement excessif des eaux douces en nutriments, notamment en phosphore, provoquant une prolifération d’algues et une diminution de l’oxygène disponible.",
       },
       {
         key: "pco" as const,
         definition:
-          "Indicateur correspondant à la dégradation de la qualité de l'air, principalement via la formation de brouillard de basse altitude nommé smog. Il a des conséquences néfastes sur la santé. Cet indicateur se mesure en kg d'équivalent Composés Organiques Volatiles Non Méthaniques ('COVNM'), un ensemble de composés organiques (alcools, aromatiques,...) contribuant à la formation d'ozone photochimique.",
+          "Formation d’ozone au niveau du sol sous l’effet du soleil et de réactions chimiques entre différents polluants atmosphériques, contribuant à la pollution de l’air.",
       },
       {
         key: "swe" as const,
         definition:
-          "Indicateur correspondant à un enrichissement excessif des milieux naturels en nutriments, ce qui conduit à une prolifération et une asphyxie (zone morte). C'est ce phénomène qui est à l'origine des algues vertes. Cet indicateur se mesure en kg d'équivalent azote ('N'), l'azote étant l'un des éléments responsables de l'eutrophisation des eaux marines.",
+          "Enrichissement excessif des eaux marines en nutriments, favorisant la prolifération d'algues et pouvant entraîner un manque d'oxygène.",
       },
       {
         key: "ozd" as const,
         definition:
-          "La couche d'ozone est située en haute altitude dans l'atmosphère, elle protège des rayons ultra-violets solaires. Son appauvrissement augmente l'exposition de l'ensemble des êtres vivants à ces radiations négatives (cancérigènes en particulier). Cet indicateur se mesure en kg d'équivalent 'CFC 11', le CFC 11 (trichlorofluorométhane) étant l'un des gaz responsable de l'appauvrissement de la couche d'ozone.",
+          "Diminution de la concentration d’ozone dans la stratosphère, réduisant la protection naturelle de la Terre contre les rayons ultraviolets du soleil.",
       },
     ],
   },
@@ -123,7 +123,7 @@ export const impactCategories = {
       {
         key: "pma" as const,
         definition:
-          "Indicateur correspondant aux effets négatifs sur la santé humaine causés par les émissions de particules ('PM') et de leurs précurseurs ('NOx', 'SOx', 'NH3'). Cet indicateur se mesure en incidence de maladie supplémentaire due aux particules",
+          "Émission de fines particules en suspension dans l’air, pouvant pénétrer dans les voies respiratoires et nuire à la santé humaine.",
       },
     ],
   },
@@ -131,8 +131,16 @@ export const impactCategories = {
     icon: "other",
     label: "Autres",
     impacts: [
-      { key: "microfibers" as const, definition: "" },
-      { key: "outOfEuropeEOL" as const, definition: "" },
+      {
+        key: "microfibers" as const,
+        definition:
+          "Le complément émission de microfibres permet d’estimer l'impact du relargage des microfibres, durant le cycle de vie d’un vêtement. Durant sa fabrication, son utilisation et sa fin de vie, des fragments de fibres de moins de 5 mm (d‘origine synthétique et naturelle) se détachent sous l‘effet des frottements et sont libérés dans l‘air et dans l‘eau.",
+      },
+      {
+        key: "outOfEuropeEOL" as const,
+        definition:
+          "Le complément hors Europe permet d’estimer l'impact des vêtements qui, exportés hors Europe, ne sont finalement pas réutilisés et terminent leur vie dans des conditions différentes de celles proposées en France ou en Europe.",
+      },
     ],
   },
 }
