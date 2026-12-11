@@ -19,10 +19,9 @@ import { ProductCheckResult } from "../services/validation/productCheckResult"
 import { gtinsValidation } from "../services/validation/gtins"
 import { createUpload } from "../db/upload"
 import { getMassByAudience } from "../utils/product/audienceMassMapping"
-import { ProductCategory } from "../types/Product"
 import { productMapping } from "../utils/ecobalyse/mappings"
 import { isTestEnvironment } from "../utils/test"
-import { getCostPer100gDistribution } from "../db/product"
+import { mappedCategories } from "../components/Dropdown/categories"
 
 const ALLOWED_MIME_TYPES = [
   "text/csv",
@@ -135,16 +134,6 @@ export type SimplifiedDeclarationData = {
   countryMaking?: string
 }
 
-const mappedCategories: Record<string, ProductCategory> = {
-  Jupe: ProductCategory.JupeRobe,
-  Robe: ProductCategory.JupeRobe,
-  Imperméable: ProductCategory.ManteauVeste,
-  Manteau: ProductCategory.ManteauVeste,
-  Veste: ProductCategory.ManteauVeste,
-  Pantalon: ProductCategory.PantalonShort,
-  Short: ProductCategory.PantalonShort,
-}
-
 export const createProductFromSimplifiedDeclaration = async (data: SimplifiedDeclarationData) => {
   try {
     const session = await auth()
@@ -253,8 +242,6 @@ export const createProductFromSimplifiedDeclaration = async (data: SimplifiedDec
       UploadType.SIMPLIFIED,
       confidenceLevel,
     )
-
-    const distribution = await getCostPer100gDistribution(finalProduct, 25)
     return {
       success: true,
       score: {
@@ -262,7 +249,6 @@ export const createProductFromSimplifiedDeclaration = async (data: SimplifiedDec
         standardized: finalProduct.meanScores?.standardized || 0,
         durability: finalProduct.meanScores?.durability || 0,
       },
-      distribution,
       message: "Produit créé avec succès",
     }
   } catch (error) {

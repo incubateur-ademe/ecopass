@@ -1,0 +1,195 @@
+.info {
+  flex: 1;
+  min-width: min(100%, 25rem);
+}
+
+.chart {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  container-type: inline-size;
+}
+
+.diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 13 / 10;
+  margin: 1rem 0;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.track {
+  fill: none;
+  stroke: #cecece;
+  stroke-width: 16;
+}
+
+.arrow {
+  fill: none;
+  stroke: #c6c6c6;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.node {
+  position: absolute;
+  display: grid;
+  width: clamp(3.25rem, 8cqw, 4.5rem);
+  height: clamp(3.25rem, 8cqw, 4.5rem);
+  place-items: center;
+  border: 1px solid #cecece;
+  border-radius: 50%;
+  background-color: white;
+  transform: translate(-50%, -50%);
+}
+
+.progress {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.progress circle {
+  fill: none;
+  stroke: #161616;
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+
+.icon {
+  width: clamp(1.5rem, 3.8cqw, 2rem);
+  height: clamp(1.5rem, 3.8cqw, 2rem);
+}
+
+.stageLabel {
+  position: absolute;
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  gap: 0.125rem;
+  transform: translateY(-50%);
+  font-size: clamp(0.875rem, 2.15cqw, 1.125rem);
+  line-height: 1.4;
+}
+
+.stageLabel strong {
+  font-size: clamp(1rem, 2.45cqw, 1.25rem);
+}
+
+.stageLabel span {
+  white-space: nowrap;
+}
+
+.stageLabel b {
+  margin-right: 0.25rem;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.125rem;
+  background-color: #e3e3fd;
+  color: #000091;
+  font-size: 0.75rem;
+}
+
+.centerTop,
+.center {
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.right {
+  align-items: flex-start;
+}
+
+.left {
+  align-items: flex-end;
+  transform: translate(-100%, -50%);
+}
+
+@media (max-width: 40rem) {
+  .node {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .progress {
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+  }
+
+  .progress circle {
+    stroke-width: 4;
+  }
+
+  .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .stageLabel {
+    gap: 0.0625rem;
+    font-size: 0.625rem;
+    line-height: 1.2;
+  }
+
+  .stageLabel strong {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 27.5rem) {
+    .centerTop {
+      transform: translate(-50%, -85%);
+    }
+    .center {
+      transform: translate(-50%, -15%);
+    }
+
+    .stageLabel span {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 25rem) {
+    .diagram {
+      width: 90%;
+      margin: 2rem auto 0;
+    }
+
+    .node {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .progress {
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+    }
+
+    .progress circle {
+      stroke-width: 3;
+    }
+
+    .icon {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    .stageLabel {
+      font-size: 0.5625rem;
+    }
+
+    .stageLabel strong {
+      font-size: 0.625rem;
+    }
+  }
+}

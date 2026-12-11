@@ -1,0 +1,30 @@
+.progress {
+  visibility: hidden;
+  height: 0;
+  width: 0;
+}
+
+.button {
+  position: absolute;
+  background-color: transparent;
+  right: 1.875rem;
+  top: 0;
+  cursor: pointer;
+  padding: 0.325rem 0.5rem;
+  border-radius: 0rem 0rem 0rem 0.5rem;
+  color: black;
+  border-bottom: 2px solid black;
+  border-left: 2px solid black;
+  line-height: 1;
+  height: 1.5rem;
+  font-size: 0.75rem;
+
+  svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  &:hover {
+    background-color: var(--hover-tint);
+  }
+}

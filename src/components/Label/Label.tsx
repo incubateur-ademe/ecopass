@@ -1,12 +1,140 @@
 import { getSize } from "../../utils/label/size"
+import { getComparisonLabelProperties } from "../../utils/label/withComparison"
+import { svgStyle } from "../../utils/label/simple"
+import { valuesByCategory } from "../../utils/label/config"
 
 const Label = ({
   product: { score, standardized },
+  category,
+  withComparison,
   className,
 }: {
   product: { score: number; standardized: number }
   className?: string
+  withComparison?: "full" | "simple"
+  category?: string
 }) => {
+  if (withComparison && category) {
+    const {
+      title,
+      viewBox,
+      comparisonText,
+      size: comparisonSize,
+      colors,
+      yCenter,
+      gaugeHeight,
+      gaugeWidth,
+      gaugeBaseX,
+      backgroundY,
+      cursorY,
+    } = getComparisonLabelProperties(score, standardized, withComparison === "full", valuesByCategory[category])
+
+    return (
+      <svg
+        xmlns='http://www.w3.org/2000/svg'
+        width={withComparison === "full" ? 376 : 213}
+        height='77'
+        viewBox={viewBox}
+        fill='none'
+        aria-label={title}
+        role='img'
+        className={className}>
+        <title>{title}</title>
+        <defs>
+          <style>{svgStyle}</style>
+        </defs>
+        <g aria-hidden='true'>
+          <Label product={{ score, standardized }} />
+        </g>
+        <g transform='translate(1 0.75) scale(0.619)'>
+          <rect fill='white' x={gaugeBaseX - 5.5} y='0' width={gaugeWidth + 8} height='122' rx='4.88' ry='4.88' />
+          <rect fill='#f6f6f6' x={gaugeBaseX} y='3.26' width={gaugeWidth} height='113.96' rx='4.88' ry='4.88' />
+          {withComparison === "full" && (
+            <rect
+              fill='none'
+              stroke='#dbdbdb'
+              strokeWidth='1.3'
+              x='250.35'
+              y='4'
+              width='356.86'
+              height='112.66'
+              rx='4.23'
+              ry='4.23'
+            />
+          )}
+          <rect x={gaugeBaseX} y={backgroundY} width={gaugeWidth} height={gaugeHeight} fill={colors.background} />
+          <rect x={gaugeBaseX} y={cursorY} width={gaugeWidth} height='6' fill={colors.cursor} />
+          <rect x={gaugeBaseX} y={yCenter} width={gaugeWidth} height='2' fill='black' />
+          {withComparison === "full" ? (
+            <>
+              <text
+                fill='#000'
+                fontSize='17.72px'
+                fontFamily='Marianne-Bold, Marianne'
+                fontWeight='700'
+                transform='translate(298.68 36.78)'>
+                Ce produit a un impact
+              </text>
+              <text
+                fill='#000'
+                fontSize='17.72px'
+                fontFamily='Marianne-Bold, Marianne'
+                fontWeight='700'
+                transform={`translate(${425 + comparisonSize} 66)`}>
+                au produit moyen
+              </text>
+              <text
+                fill='#000'
+                fontSize='17.72px'
+                fontFamily='Marianne-Bold, Marianne'
+                fontWeight='700'
+                transform='translate(298.97 93.94)'>
+                de cette catégorie
+              </text>
+              <rect
+                fill={colors.background}
+                x='299.34'
+                y='47.05'
+                width={122 + comparisonSize}
+                height='25.41'
+                rx='4.3'
+                ry='4.3'
+              />
+              <text
+                fill={colors.text}
+                fontSize='17.72px'
+                fontFamily='Marianne-Bold, Marianne'
+                fontWeight='700'
+                transform='translate(305.27 66)'>
+                {comparisonText}
+              </text>
+            </>
+          ) : (
+            <>
+              <rect
+                fill={colors.background}
+                x='269'
+                y='47.05'
+                width={132 + comparisonSize}
+                height='25.41'
+                rx='4.3'
+                ry='4.3'
+              />
+              <text
+                fill={colors.text}
+                fontSize='20px'
+                fontFamily='Marianne-Bold, Marianne'
+                fontWeight='700'
+                transform='translate(273 66)'>
+                {comparisonText}
+              </text>
+            </>
+          )}
+        </g>
+      </svg>
+    )
+  }
+
   const size = getSize(standardized)
   const title = `Coût environnemental : ${Math.round(score)} points d'impact, ${Math.round(standardized)} pour 100g`
 

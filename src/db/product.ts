@@ -1235,9 +1235,14 @@ export type CostDistribution = {
 }
 
 export const getCostPer100gDistribution = async (
-  product: Pick<ProductWithScoreBase, "category" | "meanStandardized">,
+  category: string | null,
+  standardized: number,
   numberOfQuantiles: number,
 ) => {
+  if (category === BATCH_CATEGORY) {
+    return null
+  }
+
   const result = await prismaClient.$queryRaw<
     Array<{
       meanStandardized: number
@@ -1248,8 +1253,9 @@ export const getCostPer100gDistribution = async (
         p.mean_standardized as "meanStandardized"
       FROM "products" p
       WHERE p.status = 'Done'
-        AND p.category = ${product.category} 
+        AND p.category = ${category} 
         AND p.mean_standardized IS NOT NULL
+        AND p.confidence_level = 'High'
       ORDER BY p.internal_reference, p.created_at DESC
     `,
   )
@@ -1259,8 +1265,8 @@ export const getCostPer100gDistribution = async (
 
   const costs = result.map((row) => row.meanStandardized).sort((a, b) => a - b)
 
-  const min = costs[0]
-  const max = costs[costs.length - 1]
+  const min = Math.floor(costs[0])
+  const max = Math.ceil(costs[costs.length - 1])
   const average = costs.reduce((a, b) => a + b, 0) / costs.length
 
   const quantiles = Array.from({ length: numberOfQuantiles }).map(
@@ -1270,7 +1276,8 @@ export const getCostPer100gDistribution = async (
   let valuePercentileIndex = 0
 
   const counts = [] as number[]
-  const mean = product.meanStandardized
+  const mean = standardized
+
   for (let i = 0; i < quantiles.length - 1; i++) {
     const lowerBound = quantiles[i]
     const upperBound = quantiles[i + 1]
@@ -1286,7 +1293,7 @@ export const getCostPer100gDistribution = async (
   const valuePercentile = mean !== null ? (costs.filter((c) => c < mean).length / costs.length) * 100 : 0
 
   return {
-    category: product.category,
+    category,
     min,
     max,
     averageQuantileIndex,
