@@ -54,7 +54,7 @@ const ColumnEquivalent = ({
               setToDisplay={setToDisplay}
             />
           )}
-          <Disclaimer comparisons={comparisons} baseValue={preciseValue} column id={animated ? "animated" : "static"} />
+          <Disclaimer column id={animated ? "animated" : "static"} />
           <ul className={isAnimated ? styles.animatedComparisonsColumn : baseStyles.comparisonsColumn}>
             {comparisons.map((comparison, index) => (
               <li

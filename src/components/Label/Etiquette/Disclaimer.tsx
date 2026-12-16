@@ -6,17 +6,7 @@ import styles from "./Disclaimer.module.css"
 import CloseIcon from "../../Icons/close"
 import InformationIcon from "../../Icons/information"
 
-const Disclaimer = ({
-  id,
-  comparisons,
-  baseValue,
-  column,
-}: {
-  id: string
-  comparisons: string[]
-  baseValue: number
-  column?: boolean
-}) => {
+const Disclaimer = ({ id, column }: { id: string; column?: boolean }) => {
   const [display, setDisplay] = useState(false)
 
   return (
@@ -25,7 +15,8 @@ const Disclaimer = ({
         <div
           className={classNames(styles.disclaimer, { [styles.disclaimerColumn]: column })}
           id={`etiquette-${id}-disclaimer`}>
-          TODO
+          L'ADEME garantit exclusivement que X points correspondent au coût environnemental des 3 équivalents listés
+          dans cette étiquette.
         </div>
       )}
       <button

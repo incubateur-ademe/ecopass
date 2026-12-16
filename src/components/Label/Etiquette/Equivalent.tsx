@@ -67,7 +67,7 @@ const Equivalent = ({
                 setToDisplay={setToDisplay}
               />
             )}
-            <Disclaimer comparisons={comparisons} baseValue={preciseValue} id={animated ? "animated" : "static"} />
+            <Disclaimer id={animated ? "animated" : "static"} />
             <ul className={isAnimated ? styles.animatedComparisons : styles.comparisons}>
               {comparisons.map((comparison, index) => (
                 <li
