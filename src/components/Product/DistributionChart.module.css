@@ -35,14 +35,13 @@
   position: relative;
 }
 
-.averageBar {
-  background-color: #000;
-}
-
 .meanBar {
   background-color: #9fddd9;
 }
 
+.averageBar {
+  background-color: #000;
+}
 .labels {
   display: flex;
   justify-content: space-between;

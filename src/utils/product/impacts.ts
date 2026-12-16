@@ -66,7 +66,7 @@ export const impactCategories = {
       {
         key: "wtu" as const,
         definition:
-          "- Consommation d’eau douce pour les activités humaines, pouvant réduire sa disponibilité pour les écosystèmes et les populations.",
+          "Consommation d’eau douce pour les activités humaines, pouvant réduire sa disponibilité pour les écosystèmes et les populations.",
       },
     ],
   },

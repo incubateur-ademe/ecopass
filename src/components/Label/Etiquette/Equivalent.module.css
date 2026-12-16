@@ -6,7 +6,6 @@
   border-radius: 8px;
   border: 2px solid black;
   display: flex;
-  width: fit-content;
   line-height: 1.25em;
   box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.06);
 }
@@ -62,6 +61,7 @@
 .rightColumn,
 .right {
   position: relative;
+  width: 100%;
   border-radius: 0 6px 6px 0;
   background-color: white;
   color: #161616;
@@ -141,6 +141,7 @@
 .visibleAnimatedComparison,
 .animatedComparison {
   padding: 0.75em 1.25em;
+  flex: 1;
 
   &:focus {
     outline: none;

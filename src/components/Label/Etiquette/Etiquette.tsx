@@ -21,7 +21,7 @@ export default function Etiquette({
     const onResize = () => {
       if (typeof ref !== "function" && ref && ref.current && ref.current.parentElement) {
         const { width } = ref.current.parentElement.getBoundingClientRect()
-        setInline(width > (animated ? 2 : comparisons?.length + 1) * 175)
+        setInline(width > 200 + (animated ? 0 : comparisons?.length) * 185)
       }
     }
     onResize()

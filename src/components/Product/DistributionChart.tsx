@@ -1,7 +1,6 @@
 import classNames from "classnames"
 import styles from "./DistributionChart.module.css"
 import MoreInfo from "./MoreInfo"
-import { Badge } from "@codegouvfr/react-dsfr/Badge"
 import { valuesByCategory } from "../../utils/label/config"
 import { productMapping } from "../../utils/ecobalyse/mappings"
 import { ProductCategory } from "../../types/Product"
@@ -41,17 +40,11 @@ const DistributionChart = ({
         <b>{Math.round(standardized).toLocaleString("fr-FR")} points pour 100 grammes</b>, cette référence a un coût
         environnemental{" "}
         {difference === 0 ? (
-          <Badge as='span' severity='warning' noIcon>
-            équivalent
-          </Badge>
+          <span>équivalent</span>
         ) : standardized > average ? (
-          <Badge as='span' severity='error' noIcon>
-            {difference}% supérieur
-          </Badge>
+          <span>{difference}% supérieur</span>
         ) : (
-          <Badge as='span' severity='info' noIcon>
-            {difference}% inférieur
-          </Badge>
+          <span>{difference}% inférieur</span>
         )}{" "}
         à la moyenne de sa catégorie.
       </MoreInfo>
@@ -62,8 +55,8 @@ const DistributionChart = ({
             <div key={index} className={styles.barContainer}>
               <div
                 className={classNames(styles.bar, {
-                  [styles.averageBar]: index === valuePercentileIndex,
                   [styles.meanBar]: index === averageQuantileIndex,
+                  [styles.averageBar]: index === valuePercentileIndex,
                 })}
                 style={{ height: `${normalizedValue}%` }}>
                 {index === averageQuantileIndex && (
