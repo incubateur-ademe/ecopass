@@ -7,13 +7,16 @@ import Label from "../Label/Label"
 import Badge from "@codegouvfr/react-dsfr/Badge"
 import ProductHistory from "./ProductHistory"
 import InformationBanner from "../Home/InformationBanner"
-import DownloadScore from "./DownloadScore"
 import ProductScoreImpacts from "./ProductScoreImpacts"
 import DurabilityBadge from "./DurabilityBadge"
 import { BreadcrumbProps } from "@codegouvfr/react-dsfr/Breadcrumb"
 import Link from "next/link"
-import { getProductIcon } from "../../utils/product/category"
+import { BATCH_CATEGORY, getProductIcon } from "../../utils/product/category"
 import ConfidenceLevelBadge from "./ConfidenceLevelBadge"
+import DistributionChart from "./DistributionChart"
+import ProductLifeCycleImpacts from "./ProductLifeCycleImpacts"
+import Etiquette from "../Label/Etiquette/Etiquette"
+import { Accordion } from "@codegouvfr/react-dsfr/Accordion"
 
 const Product = ({
   product,
@@ -51,56 +54,82 @@ const Product = ({
         <h1>Coût environnemental de ce produit</h1>
         <div className={styles.productBanner}>
           <div className={styles.productLine}>
+            {icon && <Image className={styles.productIcon} src={`/icons/${icon}.svg`} alt='' width={64} height={64} />}
             <h2 className={styles.title}>
-              {product.internalReference}
+              {product.category} - {product.internalReference}
               <br />
               <Link href={`/marques/${product.brand?.id}`} className={styles.brandName}>
                 {product.brand?.name}
               </Link>
             </h2>
-            {icon && <Image src={`/icons/${icon}.svg`} alt='' width={64} height={64} />}
           </div>
           <div className={styles.productLine} data-testid='product-score'>
-            <div className={styles.badges}>
-              <Label
-                product={{ score: totalScore.score, standardized: totalScore.standardized }}
-                className={styles.label}
-              />
-              {isPro && <DownloadScore score={totalScore} internalReference={product.internalReference} />}
+            <div>
+              <ConfidenceLevelBadge confidenceLevel={product.confidenceLevel} />
+              <p>
+                Déposé le : <b>{formatDate(product.createdAt)}</b>
+              </p>
+              <p>
+                Par :{" "}
+                {product.upload.organization ? (
+                  <Link href={`/organisations/${product.upload.organization.id}`}>
+                    <b>{product.upload.organization.displayName}</b>
+                  </Link>
+                ) : (
+                  <b>Un citoyen</b>
+                )}
+              </p>
+              <div className='fr-mt-1w'>
+                <DurabilityBadge durability={totalScore.durability} />
+              </div>
             </div>
-            <div className={styles.badges}>
-              <Badge severity='info' noIcon>
-                coût pour 100g : {Math.round(totalScore.standardized).toLocaleString("fr-FR")} points
-              </Badge>
-              <DurabilityBadge durability={totalScore.durability} />
+            <div>
+              <Label product={totalScore} className={styles.label} />
+              <p className={styles.ecobalyse}>
+                Calcul réglementaire
+                <br />
+                selon la méthode <b>ecobalyse</b>
+              </p>
             </div>
           </div>
         </div>
-        <div data-testid='product-details' className='fr-mt-5w'>
-          <p>
-            Code-barres : <b>{product.gtins.join(", ")}</b>
-          </p>
-          <p>
-            Déposé le : <b>{formatDate(product.createdAt)}</b>
-          </p>
-          <p>
-            Version Ecobalyse : <b>{product.upload.version}</b>
-          </p>
-          <p>
-            Par :{" "}
-            {product.upload.organization ? (
-              <Link href={`/organisations/${product.upload.organization.id}`}>
-                <b>{product.upload.organization.displayName}</b>
-              </Link>
-            ) : (
-              <b>Un citoyen</b>
-            )}
-          </p>
-        </div>
-        <ConfidenceLevelBadge confidenceLevel={product.confidenceLevel} />
+        <Accordion label='Détails du produit' className='fr-mt-5w'>
+          <div data-testid='product-details'>
+            <p>
+              Code-barres : <b>{product.gtins.join(", ")}</b>
+            </p>
+            <p>
+              Version Ecobalyse : <b>{product.upload.version}</b>
+            </p>
+          </div>
+        </Accordion>
+      </Block>
+      {product.category !== BATCH_CATEGORY && (
+        <Block>
+          <h2>Comment se situe cette référence parmi sa catégorie ?</h2>
+          <div className={styles.container}>
+            <DistributionChart
+              standardized={totalScore.standardized}
+              score={totalScore.score}
+              category={product.category || ""}
+            />
+          </div>
+        </Block>
+      )}
+      <Block>
+        <Etiquette baseValue={totalScore.score} comparisons={["aspirateur", "burger", "train"]} />
       </Block>
       <Block>
+        <h2>Impact selon le cycle de vie du produit</h2>
+        <div className={styles.container}>
+          <ProductLifeCycleImpacts score={totalScore} />
+        </div>
+      </Block>
+      <Block>
+        <h2>Impact sur l’environnement</h2>
         <ProductScoreImpacts score={totalScore} isPro={isPro} />
+      </Block>
+      <Block>
         <ProductHistory gtin={gtin} brandId={brandId} userId={userId} />
       </Block>
       {!isPro && (

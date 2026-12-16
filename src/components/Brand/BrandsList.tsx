@@ -106,7 +106,7 @@ const BrandsList = ({
               noCaption
               headers={["Marques", "Références", "Date de la dernière déclaration"]}
               data={paginatedBrands.map((brand) => [
-                <Link className={styles.link} href={`/marques/${brand.id}?${getSearchParams(search)}`} key={brand.id}>
+                <Link className={styles.link} href={`/marques/${brand.id}`} key={brand.id}>
                   {brand.name} <span className='fr-icon-arrow-right-line' aria-hidden='true' />
                 </Link>,
                 <Badge key={brand.id} severity='info' noIcon>

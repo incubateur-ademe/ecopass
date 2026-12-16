@@ -31,7 +31,6 @@ const OldProductPage = async (props: Props) => {
     getProductWithScore(params.gtin),
     getOldProductWithScore(params.gtin, params.version),
   ])
-
   return (
     <>
       <StartDsfrOnHydration />

@@ -1,0 +1,59 @@
+.container {
+  position: relative;
+  border-radius: 0.5rem;
+  border: 2px solid black;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.06);
+}
+
+.leftContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.75rem 1rem 0.75rem;
+}
+
+.value {
+  font-size: 2.5em;
+  font-weight: 500;
+  line-height: 1.33em;
+}
+
+.points {
+  font-size: 1.5em;
+  font-weight: 500;
+  line-height: 1.33em;
+}
+
+.comparison,
+.visibleAnimatedComparison,
+.animatedComparison {
+  padding: 0.75rem;
+}
+
+.comparison {
+  &:not(:last-child) {
+    border-bottom: 2px solid black;
+  }
+}
+
+.animatedComparisonsColumn {
+  display: grid;
+}
+
+.visibleAnimatedComparison,
+.animatedComparison {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+  width: max-content;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 1000ms ease-in-out;
+  margin: 0.25rem 10px 0 -10px;
+}
+
+.visibleAnimatedComparison {
+  margin-left: 0;
+  margin-right: 0;
+  opacity: 1;
+  visibility: visible;
+}

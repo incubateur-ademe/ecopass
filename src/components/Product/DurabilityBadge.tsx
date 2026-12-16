@@ -38,8 +38,8 @@ const DurabilityBadge = ({ durability }: DurabilityBadgeProps) => {
 
   return (
     <div className={styles.container} ref={containerRef}>
-      <Badge severity='info' noIcon>
-        coefficient de durabilité : {Math.round(durability * 100) / 100} points
+      <Badge severity='info' noIcon className={styles.badge}>
+        coefficient de durabilité : {Math.round(durability * 100) / 100}
       </Badge>
       <button
         className={styles.infoButton}

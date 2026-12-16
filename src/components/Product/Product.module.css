@@ -3,34 +3,39 @@
   align-items: center;
   gap: 2rem;
 
-  @media screen and (max-width: 50rem) {
+  @media screen and (max-width: 70rem) {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  div {
-    &:first-child {
-      flex-grow: 2;
-    }
-
+  > div {
     &:last-child {
       flex-grow: 1;
+
+      @media screen and (max-width: 70rem) {
+        width: 100%;
+        justify-content: space-between;
+      }
+      @media screen and (max-width: 40rem) {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
+  }
+}
+
+.productIcon {
+  @media screen and (max-width: 25rem) {
+    display: none;
   }
 }
 
 .productLine {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 2rem;
-
-  @media screen and (max-width: 35.9375rem) {
-    justify-content: space-between;
-  }
-  @media screen and (max-width: 25rem) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 .title {
@@ -54,6 +59,24 @@
 }
 
 .label {
-  height: 7rem;
-  width: 14rem;
+  height: auto;
+  width: 17rem;
+}
+
+.ecobalyse {
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.container {
+  display: flex;
+  gap: 4.75rem;
+  align-items: center;
+  justify-content: space-between;
+
+  @media (max-width: 1100px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 }

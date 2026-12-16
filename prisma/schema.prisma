@@ -88,6 +88,7 @@ model User {
   exports               Export[]
   uthorizedOrganization AuthorizedOrganization[]
 
+  @@index([organizationId, type, organizationRole], map: "idx_user_organization_type_role")
   @@map("users")
 }
 
@@ -125,7 +126,7 @@ model Upload {
   createdBy   User   @relation(fields: [createdById], references: [id])
   createdById String @map("created_by_id")
 
-  @@index([createdById, type], map: "idx_upload_created_by_type")
+  @@index([createdById, type, createdAt], map: "idx_upload_created_by_type_created_at")
   @@index([status, type, createdAt], map: "idx_upload_status_type_created_at")
   @@index([organizationId], map: "idx_upload_organization_id")
   @@map("uploads")
@@ -222,7 +223,9 @@ model Product {
 
   @@index([gtins], map: "idx_product_gtins", type: Gin)
   @@index([internalReference, status], map: "idx_product_internal_ref_status")
-  @@index([brandId], map: "idx_product_brand")
+  @@index([uploadId], map: "idx_product_upload_id")
+  @@index([status, createdAt], map: "idx_product_status_created_at")
+  @@index([brandId, status, createdAt], map: "idx_product_brand_status_created_at")
   @@map("products")
 }
 
@@ -269,6 +272,7 @@ model ProductInformation {
   product   Product? @relation(fields: [productId], references: [id])
   productId String?  @map("product_id")
 
+  @@index([productId], map: "idx_product_information_product_id")
   @@map("product_informations")
 }
 
@@ -364,6 +368,8 @@ model AuthorizedOrganization {
   active    Boolean   @default(true)
   removedAt DateTime? @map("removed_at")
 
+  @@index([fromId, active], map: "idx_authorized_organizations_from_active")
+  @@index([toId, active], map: "idx_authorized_organizations_to_active")
   @@map("authorized_organizations")
 }
 
@@ -392,6 +398,7 @@ model APIKey {
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id])
 
+  @@index([userId], map: "idx_api_keys_user_id")
   @@map("api_keys")
 }
 
@@ -421,7 +428,8 @@ model Export {
   user   User   @relation(fields: [userId], references: [id])
   userId String @map("user_id")
 
-  @@index([userId, brand, createdAt], map: "idx_export_user_brand_created_at")
+  @@index([userId, createdAt], map: "idx_export_user_created_at")
+  @@index([status, createdAt], map: "idx_export_status_created_at")
   @@map("exports")
 }
 
@@ -435,6 +443,8 @@ model UploadProduct {
   product   Product @relation(fields: [productId], references: [id])
   productId String  @map("product_id")
 
+  @@index([uploadId, productId], map: "idx_upload_products_upload_product")
+  @@index([productId], map: "idx_upload_products_product_id")
   @@map("upload_products")
 }
 
