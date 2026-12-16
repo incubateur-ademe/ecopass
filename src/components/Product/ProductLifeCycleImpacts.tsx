@@ -10,6 +10,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
   const stages = [
     {
       label: "Matières premières",
+      descripton: "la production des matières premières",
       rawValue: score.materials,
       icon: "materials",
       x: 325,
@@ -20,6 +21,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
     },
     {
       label: "Transformation",
+      descripton: "la transformation",
       rawValue: score.spinning + score.fabric + score.dyeing + score.making,
       icon: "transformation",
       x: 450,
@@ -30,6 +32,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
     },
     {
       label: "Accessoires",
+      descripton: "les accessoires comme les boutons et les zips",
       rawValue: score.trims,
       icon: "trims",
       x: 450,
@@ -40,6 +43,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
     },
     {
       label: "Transport",
+      descripton: "les étapes de transport",
       rawValue: score.transport,
       icon: "transport",
       x: 325,
@@ -50,6 +54,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
     },
     {
       label: "Utilisation",
+      descripton: "la phase d’utilisation",
       rawValue: score.usage,
       icon: "use",
       x: 200,
@@ -60,6 +65,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
     },
     {
       label: "Fin de vie",
+      descripton: "la fin de vie",
       rawValue: score.endOfLife,
       icon: "endoflife",
       x: 200,
@@ -80,7 +86,7 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
     <>
       <div className={styles.info}>
         <MoreInfo>
-          L’étape du cycle de vie du produit la plus impactante pour l’environnement est <b>« {maxStage.label} »</b>{" "}
+          L’étape du cycle de vie du produit la plus impactante pour l’environnement est <b>{maxStage.descripton}</b>{" "}
           avec {Math.round(maxStage.value).toLocaleString("fr-FR")} points, ce qui représente{" "}
           {maxStage.percent.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}% de l’impact total de ce produit.
         </MoreInfo>

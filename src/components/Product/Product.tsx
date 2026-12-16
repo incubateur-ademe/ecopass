@@ -13,11 +13,10 @@ import { BreadcrumbProps } from "@codegouvfr/react-dsfr/Breadcrumb"
 import Link from "next/link"
 import { BATCH_CATEGORY, getProductIcon } from "../../utils/product/category"
 import ConfidenceLevelBadge from "./ConfidenceLevelBadge"
-import { productMapping } from "../../utils/ecobalyse/mappings"
-import { ProductCategory } from "../../types/Product"
 import DistributionChart from "./DistributionChart"
 import ProductLifeCycleImpacts from "./ProductLifeCycleImpacts"
 import Etiquette from "../Label/Etiquette/Etiquette"
+import { Accordion } from "@codegouvfr/react-dsfr/Accordion"
 
 const Product = ({
   product,
@@ -85,12 +84,7 @@ const Product = ({
               </div>
             </div>
             <div>
-              <Label
-                product={totalScore}
-                className={styles.label}
-                withComparison='simple'
-                category={product.category ? productMapping[product.category as ProductCategory] : undefined}
-              />
+              <Label product={totalScore} className={styles.label} />
               <p className={styles.ecobalyse}>
                 Calcul réglementaire
                 <br />
@@ -99,14 +93,16 @@ const Product = ({
             </div>
           </div>
         </div>
-        <div data-testid='product-details' className='fr-mt-5w'>
-          <p>
-            Code-barres : <b>{product.gtins.join(", ")}</b>
-          </p>
-          <p>
-            Version Ecobalyse : <b>{product.upload.version}</b>
-          </p>
-        </div>
+        <Accordion label='Détails du produit' className='fr-mt-5w'>
+          <div data-testid='product-details'>
+            <p>
+              Code-barres : <b>{product.gtins.join(", ")}</b>
+            </p>
+            <p>
+              Version Ecobalyse : <b>{product.upload.version}</b>
+            </p>
+          </div>
+        </Accordion>
       </Block>
       {product.category !== BATCH_CATEGORY && (
         <Block>
