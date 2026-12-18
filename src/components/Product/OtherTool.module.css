@@ -23,6 +23,12 @@
   font-weight: 700;
   line-height: 1.5rem;
   text-transform: uppercase;
+
+  @media screen and (max-width: 25rem) {
+    width: 100%;
+    text-align: center;
+    border-radius: 0.25rem 0.25rem 0 0;
+  }
 }
 
 .right,
@@ -52,6 +58,7 @@
   @media screen and (max-width: 66rem) {
     border-right: none;
     border-bottom: 1px solid #000;
+    padding-top: 3rem;
   }
 }
 

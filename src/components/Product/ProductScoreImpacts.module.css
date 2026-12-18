@@ -85,9 +85,3 @@
     margin-right: 0.5rem;
   }
 }
-
-.otherTool {
-  @media screen and (max-width: 34.5rem) {
-    display: none;
-  }
-}

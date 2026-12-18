@@ -27,7 +27,8 @@
 .comparison,
 .visibleAnimatedComparison,
 .animatedComparison {
-  padding: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 5.125rem;
+  width: 100%;
 }
 
 .comparison {

@@ -15,8 +15,8 @@ const Disclaimer = ({ id, column }: { id: string; column?: boolean }) => {
         <div
           className={classNames(styles.disclaimer, { [styles.disclaimerColumn]: column })}
           id={`etiquette-${id}-disclaimer`}>
-          L'ADEME garantit exclusivement que X points correspondent au coût environnemental des 3 équivalents listés
-          dans cette étiquette.
+          Ces équivalents sont fournis par Ecobalyse et respectent la méthode du « coût environnemental », ils ont été
+          calculés le 15/12/2026.
         </div>
       )}
       <button
