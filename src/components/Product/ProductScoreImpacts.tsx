@@ -15,7 +15,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
   }
 
   return (
-    <>
+    <div className={styles.container}>
       <div className='fr-accordions-group fr-mb-8w'>
         {Object.entries(impactCategories).map(([categoryKey, category]) => {
           const impacts = category.impacts
@@ -59,7 +59,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
                     <span className={styles.barFill} style={{ width: `${Math.min(Math.max(percentage, 0), 100)}%` }} />
                   </div>
                   <div className={styles.badge}>
-                    <Badge severity='info' noIcon>
+                    <Badge severity='info' noIcon small>
                       {percentage.toFixed(2)}%
                     </Badge>
                   </div>
@@ -127,7 +127,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
           <InfoTriScript />
         </OtherTool>
       )}
-    </>
+    </div>
   )
 }
 
