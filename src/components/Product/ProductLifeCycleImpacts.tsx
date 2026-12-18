@@ -91,6 +91,34 @@ const ProductLifeCycleImpacts = ({ score }: { score: MeanScores }) => {
           {maxStage.percent.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}% de l’impact total de ce produit.
         </MoreInfo>
       </div>
+      <ul className={styles.table}>
+        {stages.map((stage) => (
+          <li className={styles.line} key={stage.icon}>
+            <div className={styles.category}>
+              <Image
+                className={styles.categoryIcon}
+                src={`/images/scores/${stage.icon}.svg`}
+                alt=''
+                width={32}
+                height={32}
+              />
+              <span>
+                <b>{stage.label}</b>
+              </span>
+            </div>
+            <div>
+              <Badge small severity='info' noIcon>
+                {Math.round(stage.value).toLocaleString("fr-FR")} PTS
+              </Badge>
+              <span>
+                <b className={styles.percentage}>
+                  {stage.percent.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}%
+                </b>
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
       <div className={styles.chart}>
         <div className={styles.diagram}>
           <svg className={styles.ring} viewBox='0 0 650 500' aria-hidden='true'>

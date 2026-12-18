@@ -4,7 +4,6 @@ import { impactCategories, ponderations } from "../../utils/product/impacts"
 import Image from "next/image"
 import OtherTool from "./OtherTool"
 import ImpactCo2Script from "./ImpactCo2Script"
-import classNames from "classnames"
 import { MeanScores } from "../../db/score"
 import { Accordion } from "@codegouvfr/react-dsfr/Accordion"
 import InfoTriScript from "./InfoTriScript"
@@ -16,7 +15,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
   }
 
   return (
-    <>
+    <div className={styles.container}>
       <div className='fr-accordions-group fr-mb-8w'>
         {Object.entries(impactCategories).map(([categoryKey, category]) => {
           const impacts = category.impacts
@@ -60,7 +59,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
                     <span className={styles.barFill} style={{ width: `${Math.min(Math.max(percentage, 0), 100)}%` }} />
                   </div>
                   <div className={styles.badge}>
-                    <Badge severity='info' noIcon>
+                    <Badge severity='info' noIcon small>
                       {percentage.toFixed(2)}%
                     </Badge>
                   </div>
@@ -82,7 +81,7 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
                 ))}
               </div>
               {categoryKey === "climat" && (
-                <div className={classNames("fr-mt-4w", styles.otherTool)}>
+                <div className='fr-mt-4w'>
                   {isPro ? (
                     <OtherTool
                       title='Ajouter les modules d’Impact CO2 sur vos pages produits'
@@ -111,26 +110,24 @@ const ProductScoreImpacts = ({ score, isPro }: { score: MeanScores; isPro?: bool
           )
         })}
       </div>
-      <div className={styles.otherTool}>
-        {isPro ? (
-          <OtherTool
-            title="Ajouter l'Info-tri sur vos pages produits en ligne"
-            subTitle='Configurez le widget Info-tri et ajoutez-le à vos plateformes e‑commerce.'
-            buttonLabel='Intégrer'
-            buttonLink='https://quefairedemesdechets.ademe.fr/nos-outils/integrer-info-tri/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
-            <InfoTriScript />
-          </OtherTool>
-        ) : (
-          <OtherTool
-            title='Que faire de ce produit en fin de cycle de vie ?'
-            subTitle='Réparation, réemploi, recyclage : trouvez où lui donner une seconde vie près de chez vous.'
-            linkLabel='En savoir + sur Info-tri'
-            link='https://quefairedemesdechets.ademe.fr/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
-            <InfoTriScript />
-          </OtherTool>
-        )}
-      </div>
-    </>
+      {isPro ? (
+        <OtherTool
+          title="Ajouter l'Info-tri sur vos pages produits en ligne"
+          subTitle='Configurez le widget Info-tri et ajoutez-le à vos plateformes e‑commerce.'
+          buttonLabel='Intégrer'
+          buttonLink='https://quefairedemesdechets.ademe.fr/nos-outils/integrer-info-tri/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
+          <InfoTriScript />
+        </OtherTool>
+      ) : (
+        <OtherTool
+          title='Que faire de ce produit en fin de cycle de vie ?'
+          subTitle='Réparation, réemploi, recyclage : trouvez où lui donner une seconde vie près de chez vous.'
+          linkLabel='En savoir + sur Info-tri'
+          link='https://quefairedemesdechets.ademe.fr/?utm_source=Ecobalyse&utm_medium=site&utm_campaign=pro'>
+          <InfoTriScript />
+        </OtherTool>
+      )}
+    </div>
   )
 }
 

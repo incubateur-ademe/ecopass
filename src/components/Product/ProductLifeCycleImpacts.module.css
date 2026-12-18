@@ -3,11 +3,64 @@
   min-width: min(100%, 25rem);
 }
 
+.table {
+  display: none;
+  list-style: none;
+  margin-top: 1rem;
+  border-top: 1px solid #ddd;
+  width: 100%;
+  padding: 0;
+
+  @media screen and (max-width: 34.375rem) {
+    display: block;
+  }
+}
+
+.line {
+  padding: 0.75rem 1rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+
+  @media screen and (max-width: 25rem) {
+    font-size: 0.875rem;
+    padding: 0.75rem 0.25rem;
+    gap: 0.25rem;
+  }
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @media screen and (max-width: 25rem) {
+    gap: 0.25rem;
+  }
+}
+
+.categoryIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.percentage {
+  text-align: right;
+  width: 2.5rem;
+  display: inline-block;
+  font-size: 0.75rem;
+}
+
 .chart {
   width: 100%;
   min-width: 0;
   flex: 1;
   container-type: inline-size;
+
+  @media screen and (max-width: 34.375rem) {
+    display: none;
+  }
 }
 
 .diagram {

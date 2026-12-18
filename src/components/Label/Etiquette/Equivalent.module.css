@@ -135,6 +135,7 @@
 
 .comparisonsColumn {
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .comparison,
