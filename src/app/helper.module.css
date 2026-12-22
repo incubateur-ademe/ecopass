@@ -1,0 +1,4 @@
+.label {
+  width: min(100%, 20rem);
+  height: auto;
+}
