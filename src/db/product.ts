@@ -91,7 +91,10 @@ export const createProducts = async (
           continue
         }
         const category = getProductCategory(informations.filter((i) => i.productId === product.id))
-        productsToCreate.push({ ...product, category })
+        productsToCreate.push({
+          ...product,
+          category,
+        })
         ids.add(product.id)
       }
 
@@ -207,6 +210,7 @@ export const productWithScoreSelect = {
   id: true,
   gtins: true,
   category: true,
+  notRegulatory: true,
   internalReference: true,
   brand: { select: { id: true, name: true, organization: { select: { displayName: true, id: true } } } },
   createdAt: true,

@@ -196,6 +196,7 @@ model Product {
   error     String?
   hash      String
 
+  notRegulatory   Boolean?        @map("not_regulatory")
   confidenceLevel ConfidenceLevel @map("confidence_level")
 
   score        Float?

@@ -5,6 +5,7 @@ import { imageValidation } from "../../../services/validation/image"
 import { getProductWithScore } from "../../../db/product"
 import { productMapping } from "../../../utils/ecobalyse/mappings"
 import { ProductCategory } from "../../../types/Product"
+import { valuesByCategory } from "../../../utils/label/config"
 
 export async function GET(request: NextRequest) {
   try {
@@ -75,6 +76,12 @@ export async function GET(request: NextRequest) {
             { status: 400 },
           )
         }
+      }
+      if (!valuesByCategory[productCategory]) {
+        return NextResponse.json(
+          { error: "La comparaison n'est pas disponible pour cette catégorie." },
+          { status: 400 },
+        )
       }
 
       svgContent = getEtiquetteSVG(

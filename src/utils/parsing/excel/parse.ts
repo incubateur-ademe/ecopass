@@ -14,6 +14,7 @@ import { encryptProductFields } from "../../encryption/encryption"
 import { hashProduct, ProductInformationForHash } from "../../encryption/hash"
 import { checkHeaders, getBooleanValue, getNumberValue, getValue, trimsColumnValues } from "../parsing"
 import { getProductConfidenceLevel } from "../../product/confidence"
+import { isRegulatory } from "../../product/category"
 
 export const parseExcel = async (buffer: Buffer, upload: NonNullable<FileUpload>) => {
   const products: Product[] = []
@@ -110,7 +111,7 @@ export const parseExcel = async (buffer: Buffer, upload: NonNullable<FileUpload>
             .filter((accessory) => accessory.id)
         : trimsColumnValues
             .map((key) => ({
-              id: getValue<AccessoryType>(allAccessories, key.replace("quantitede", "")),
+              id: getValue<AccessoryType>(allAccessories, key.replace(/^quantitede?/, "")),
               quantity: getNumberValue(row[headerMapping[key]]),
             }))
             .filter((trim) => trim.quantity !== undefined),
@@ -139,6 +140,7 @@ export const parseExcel = async (buffer: Buffer, upload: NonNullable<FileUpload>
       error: mainComponentError ? "Composant principal doit valoir 'Oui' ou 'Non'" : null,
       url: null,
       category: null,
+      notRegulatory: !isRegulatory(rawProduct.product, rawProduct.trims),
       id: productId,
       score: null,
       standardized: null,

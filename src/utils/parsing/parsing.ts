@@ -3,6 +3,16 @@ export const trimsColumnValues = [
   "quantitedeboutonenplastique",
   "quantitedeziplong",
   "quantitedezipcourt",
+  "quantitedattache",
+  "quantitedeboucleetoeillets",
+  "quantitedevelcro",
+] as const
+
+const requiredTrimsColumnValues = [
+  "quantitedeboutonenmetal",
+  "quantitedeboutonenplastique",
+  "quantitedeziplong",
+  "quantitedezipcourt",
 ] as const
 
 export type ColumnType = [
@@ -10,7 +20,9 @@ export type ColumnType = [
   "quantitedeboutonenplastique",
   "quantitedeziplong",
   "quantitedezipcourt",
-
+  "quantitedattache",
+  "quantitedeboucleetoeillets",
+  "quantitedevelcro",
   "gtinseans",
   "referenceinterne",
   "marqueid",
@@ -115,6 +127,9 @@ const trimsColumn: Partial<Record<ColumnType[number], string>> = {
   quantitedeboutonenplastique: "Quantité de bouton en plastique",
   quantitedeziplong: "Quantité de zip long",
   quantitedezipcourt: "Quantité de zip court",
+  quantitedattache: "Quantité d'attache",
+  quantitedeboucleetoeillets: "Quantité de boucle et oeillets",
+  quantitedevelcro: "Quantité de velcro",
 }
 
 const columnsValues = Object.keys(columns)
@@ -134,7 +149,9 @@ export const checkHeaders = (headers: string[]) => {
   const formattedHeaders = headers.map((header) => simplifyValue(header))
   let missingHeaders = columnsValues.filter((header) => !formattedHeaders.includes(header))
   if (!formattedHeaders.includes("accessoire1")) {
-    missingHeaders = missingHeaders.concat(trimsColumnValues.filter((header) => !formattedHeaders.includes(header)))
+    missingHeaders = missingHeaders.concat(
+      requiredTrimsColumnValues.filter((header) => !formattedHeaders.includes(header)),
+    )
   }
 
   if (missingHeaders.length > 0) {
