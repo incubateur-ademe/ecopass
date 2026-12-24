@@ -1,5 +1,7 @@
 import { ProductCategory } from "../../types/Product"
-import { BATCH_CATEGORY, getProductCategory, getProductIcon } from "./category"
+import { AccessoryType } from "../../types/Product"
+import { accessoryMapping } from "../ecobalyse/mappings"
+import { BATCH_CATEGORY, getProductCategory, getProductIcon, isRegulatory } from "./category"
 
 describe("category", () => {
   describe("getProductCategory", () => {
@@ -74,6 +76,50 @@ describe("category", () => {
     it("should return undefined for unknown category", () => {
       const result = getProductIcon("unknown-category")
       expect(result).toBeUndefined()
+    })
+  })
+
+  describe("isRegulatory", () => {
+    it("should return false when category is null", () => {
+      expect(isRegulatory(null, [])).toBe(false)
+    })
+
+    it("should return false for a non-regulatory category", () => {
+      expect(isRegulatory(ProductCategory.TaieOreiller, [])).toBe(false)
+    })
+
+    it("should return true for regulatory category without trims", () => {
+      expect(isRegulatory(ProductCategory.Jean, [])).toBe(true)
+    })
+
+    it("should return true when every trim is allowed", () => {
+      const trims = [
+        { id: accessoryMapping[AccessoryType.ZipLong] },
+        { id: accessoryMapping[AccessoryType.ZipCourt] },
+        { id: accessoryMapping[AccessoryType.BoutonEnPlastique] },
+        { id: accessoryMapping[AccessoryType.BoutonEnMétal] },
+      ]
+
+      expect(isRegulatory(ProductCategory.Jean, trims)).toBe(true)
+    })
+
+    it("should return false when one trim is not allowed", () => {
+      const trims = [{ id: accessoryMapping[AccessoryType.ZipLong] }, { id: accessoryMapping[AccessoryType.Attache] }]
+
+      expect(isRegulatory(ProductCategory.Jean, trims)).toBe(false)
+      expect(isRegulatory(ProductCategory.TaieOreiller, trims)).toBe(false)
+    })
+
+    it("should return false for an unknown trim", () => {
+      expect(isRegulatory(ProductCategory.Jean, [{ id: "unknown-trim" }])).toBe(false)
+    })
+
+    it("should return true for an english trim", () => {
+      expect(isRegulatory(ProductCategory.Jean, [{ id: "Plastic button" }])).toBe(true)
+    })
+
+    it("should return true for an english category", () => {
+      expect(isRegulatory("Coat jacket", [])).toBe(true)
     })
   })
 })

@@ -84,6 +84,81 @@ const Ecobalyse = () => {
             <li>
               <p>maillot-de-bain</p>
             </li>
+            <li>
+              <p>taie-oreiller</p>
+            </li>
+            <li>
+              <p>housse-de-protection</p>
+            </li>
+            <li>
+              <p>drap</p>
+            </li>
+            <li>
+              <p>housse-de-couette</p>
+            </li>
+            <li>
+              <p>couverture</p>
+            </li>
+            <li>
+              <p>serviette</p>
+            </li>
+            <li>
+              <p>peignoir</p>
+            </li>
+            <li>
+              <p>tapis</p>
+            </li>
+            <li>
+              <p>gant-de-toilette</p>
+            </li>
+            <li>
+              <p>nappe</p>
+            </li>
+            <li>
+              <p>serviette-de-table</p>
+            </li>
+            <li>
+              <p>torchon</p>
+            </li>
+            <li>
+              <p>serpillere</p>
+            </li>
+            <li>
+              <p>tablier</p>
+            </li>
+            <li>
+              <p>gant-de-cuisine</p>
+            </li>
+            <li>
+              <p>gigoteuse-non-rembourree</p>
+            </li>
+            <li>
+              <p>bonnet</p>
+            </li>
+            <li>
+              <p>casquette</p>
+            </li>
+            <li>
+              <p>voile</p>
+            </li>
+            <li>
+              <p>bandeau</p>
+            </li>
+            <li>
+              <p>echarpe</p>
+            </li>
+            <li>
+              <p>cravate-accessoires-formels</p>
+            </li>
+            <li>
+              <p>gants-moufles</p>
+            </li>
+            <li>
+              <p>ceinture</p>
+            </li>
+            <li>
+              <p>tote-bag</p>
+            </li>
           </ul>
         </li>
         <li>
@@ -298,6 +373,21 @@ const Ecobalyse = () => {
         <li>
           <p>
             <b>Quantité de bouton en métal</b>
+          </p>
+        </li>
+        <li>
+          <p>
+            <b>Quantité d'attache</b>
+          </p>
+        </li>
+        <li>
+          <p>
+            <b>Quantité de boucle et oeillets</b>
+          </p>
+        </li>
+        <li>
+          <p>
+            <b>Quantité de velcro</b>
           </p>
         </li>
       </ul>

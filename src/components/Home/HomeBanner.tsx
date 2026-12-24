@@ -202,7 +202,7 @@ const HomeBanner = ({
                 <Alert
                   severity='info'
                   small
-                  description='Vous ne pouvez pas encore déclarer de produits des catégories : linge de maison, accessoires, chaussures, produits rembourrés (doudoune, peluche...), lots de vêtements.'
+                  description='Vous ne pouvez pas encore déclarer de produits des catégories : chaussures, produits rembourrés (doudoune, peluche...), lots de vêtements.'
                   className='fr-mt-4w'
                 />
               </>

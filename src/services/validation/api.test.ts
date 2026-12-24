@@ -91,7 +91,7 @@ describe("productAPIValidation", () => {
       {
         path: ["product"],
         message:
-          'Invalid option: expected one of "chemise"|"jean"|"jupe"|"manteau"|"pantalon"|"pull"|"tshirt"|"chaussettes"|"calecon"|"slip"|"maillot-de-bain"',
+          'Invalid option: expected one of \"chemise\"|\"jean\"|\"jupe\"|\"manteau\"|\"pantalon\"|\"pull\"|\"tshirt\"|\"chaussettes\"|\"calecon\"|\"slip\"|\"maillot-de-bain\"|\"taie-oreiller\"|\"housse-de-protection\"|\"drap\"|\"housse-de-couette\"|\"couverture\"|\"serviette\"|\"peignoir\"|\"tapis\"|\"gant-de-toilette\"|\"nappe\"|\"serviette-de-table\"|\"torchon\"|\"serpillere\"|\"tablier\"|\"gant-de-cuisine\"|\"gigoteuse-non-rembourree\"|\"bonnet\"|\"casquette\"|\"voile\"|\"bandeau\"|\"echarpe\"|\"cravate-accessoires-formels\"|\"gants-moufles\"|\"ceinture\"|\"tote-bag\"',
       },
     ])
   })
@@ -101,7 +101,7 @@ describe("productAPIValidation", () => {
       {
         path: ["product"],
         message:
-          'Invalid option: expected one of "chemise"|"jean"|"jupe"|"manteau"|"pantalon"|"pull"|"tshirt"|"chaussettes"|"calecon"|"slip"|"maillot-de-bain"',
+          'Invalid option: expected one of \"chemise\"|\"jean\"|\"jupe\"|\"manteau\"|\"pantalon\"|\"pull\"|\"tshirt\"|\"chaussettes\"|\"calecon\"|\"slip\"|\"maillot-de-bain\"|\"taie-oreiller\"|\"housse-de-protection\"|\"drap\"|\"housse-de-couette\"|\"couverture\"|\"serviette\"|\"peignoir\"|\"tapis\"|\"gant-de-toilette\"|\"nappe\"|\"serviette-de-table\"|\"torchon\"|\"serpillere\"|\"tablier\"|\"gant-de-cuisine\"|\"gigoteuse-non-rembourree\"|\"bonnet\"|\"casquette\"|\"voile\"|\"bandeau\"|\"echarpe\"|\"cravate-accessoires-formels\"|\"gants-moufles\"|\"ceinture\"|\"tote-bag\"',
       },
     ])
   })
@@ -355,7 +355,7 @@ describe("productAPIValidation", () => {
         {
           path: ["trims", "0", "id"],
           message:
-            'Invalid option: expected one of "86b877ff-0d59-482f-bb34-3ff306b07496"|"0e8ea799-9b06-490c-a925-37564746c454"|"d56bb0d5-7999-4b8b-b076-94d79099b56a"|"0c903fc7-279b-4375-8cfa-ca8133b8e973"',
+            'Invalid option: expected one of \"86b877ff-0d59-482f-bb34-3ff306b07496\"|\"0e8ea799-9b06-490c-a925-37564746c454\"|\"d56bb0d5-7999-4b8b-b076-94d79099b56a\"|\"0c903fc7-279b-4375-8cfa-ca8133b8e973\"|\"770f7020-5954-4c2c-a5ba-4212b987835b\"|\"14b7050f-2e86-43b0-a19c-ebfc865f9beb\"|\"530b2484-012f-4a6d-ab78-8d7458985712\"',
         },
       ],
     )
@@ -533,7 +533,7 @@ describe("productsAPIValidation", () => {
         {
           path: ["products", "1", "product"],
           message:
-            'Invalid option: expected one of "chemise"|"jean"|"jupe"|"manteau"|"pantalon"|"pull"|"tshirt"|"chaussettes"|"calecon"|"slip"|"maillot-de-bain"',
+            'Invalid option: expected one of \"chemise\"|\"jean\"|\"jupe\"|\"manteau\"|\"pantalon\"|\"pull\"|\"tshirt\"|\"chaussettes\"|\"calecon\"|\"slip\"|\"maillot-de-bain\"|\"taie-oreiller\"|\"housse-de-protection\"|\"drap\"|\"housse-de-couette\"|\"couverture\"|\"serviette\"|\"peignoir\"|\"tapis\"|\"gant-de-toilette\"|\"nappe\"|\"serviette-de-table\"|\"torchon\"|\"serpillere\"|\"tablier\"|\"gant-de-cuisine\"|\"gigoteuse-non-rembourree\"|\"bonnet\"|\"casquette\"|\"voile\"|\"bandeau\"|\"echarpe\"|\"cravate-accessoires-formels\"|\"gants-moufles\"|\"ceinture\"|\"tote-bag\"',
         },
       ],
     )
@@ -548,7 +548,7 @@ describe("productsAPIValidation", () => {
         {
           path: ["products", "1", "product"],
           message:
-            'Invalid option: expected one of "chemise"|"jean"|"jupe"|"manteau"|"pantalon"|"pull"|"tshirt"|"chaussettes"|"calecon"|"slip"|"maillot-de-bain"',
+            'Invalid option: expected one of \"chemise\"|\"jean\"|\"jupe\"|\"manteau\"|\"pantalon\"|\"pull\"|\"tshirt\"|\"chaussettes\"|\"calecon\"|\"slip\"|\"maillot-de-bain\"|\"taie-oreiller\"|\"housse-de-protection\"|\"drap\"|\"housse-de-couette\"|\"couverture\"|\"serviette\"|\"peignoir\"|\"tapis\"|\"gant-de-toilette\"|\"nappe\"|\"serviette-de-table\"|\"torchon\"|\"serpillere\"|\"tablier\"|\"gant-de-cuisine\"|\"gigoteuse-non-rembourree\"|\"bonnet\"|\"casquette\"|\"voile\"|\"bandeau\"|\"echarpe\"|\"cravate-accessoires-formels\"|\"gants-moufles\"|\"ceinture\"|\"tote-bag\"',
         },
       ],
     )

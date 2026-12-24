@@ -58,6 +58,7 @@ describe("parseExcel", () => {
     const { products, informations, materials, accessories } = await parseExcel(excelBuffer, upload)
 
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(materials).toHaveLength(2)
     expect(accessories).toHaveLength(1)
 
@@ -123,6 +124,7 @@ describe("parseExcel", () => {
     const { products, informations, materials, accessories } = await parseExcel(excelBuffer, upload)
 
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(materials).toHaveLength(2)
     expect(accessories).toHaveLength(1)
 
@@ -145,6 +147,7 @@ describe("parseExcel", () => {
     const excelBuffer = createExcelBuffer([defaultHeaders, [...defaultProducts.slice(0, -4), "0", "", "", ""]])
     const { products, informations, materials, accessories } = await parseExcel(excelBuffer, upload)
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(informations).toHaveLength(1)
     expect(informations[0].emptyTrims).toBe(false)
     expect(materials).toHaveLength(2)
@@ -155,6 +158,7 @@ describe("parseExcel", () => {
     const excelBuffer = createExcelBuffer([defaultHeaders, [...defaultProducts.slice(0, -4), 0, 0, 0, 0]])
     const { products, informations, materials, accessories } = await parseExcel(excelBuffer, upload)
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(informations).toHaveLength(1)
     expect(informations[0].emptyTrims).toBe(false)
     expect(materials).toHaveLength(2)
@@ -165,10 +169,51 @@ describe("parseExcel", () => {
     const excelBuffer = createExcelBuffer([defaultHeaders, [...defaultProducts.slice(0, -4), "", "", "", ""]])
     const { products, informations, materials, accessories } = await parseExcel(excelBuffer, upload)
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(informations).toHaveLength(1)
     expect(informations[0].emptyTrims).toBe(true)
     expect(materials).toHaveLength(2)
     expect(accessories).toHaveLength(0)
+  })
+
+  it("parses a valid CSV with extra trims", async () => {
+    const excelBuffer = createExcelBuffer([
+      [...defaultHeaders, "Quantité d'attache", "Quantité de velcro"],
+      [...defaultProducts.slice(0, -4), "", "", "", "", "1", "2"],
+    ])
+    const { products, informations, materials, accessories } = await parseExcel(excelBuffer, upload)
+    expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(true)
+    expect(informations).toHaveLength(1)
+    expect(informations[0].emptyTrims).toBe(false)
+    expect(materials).toHaveLength(2)
+    expect(accessories).toHaveLength(2)
+
+    const fullProducts = informations.map((information) => {
+      return {
+        ...information,
+        materials: materials.filter((material) => material.productId === information.id),
+        accessories: accessories.filter((accessory) => accessory.productId === information.id),
+        upload: {
+          createdBy: { organization: { name: "TestOrg", authorizedBy: [], brands: [] } },
+        },
+      }
+    })
+    const parsedProduct = decryptProductFields(fullProducts[0])
+    expect(parsedProduct.accessories[0].slug).toBe(AccessoryType.Attache)
+    expect(parsedProduct.accessories[0].quantity).toBe(1)
+    expect(parsedProduct.accessories[1].slug).toBe(AccessoryType.Velcro)
+    expect(parsedProduct.accessories[1].quantity).toBe(2)
+  })
+
+  it("parses a valid CSV with not regulatory category", async () => {
+    const excelBuffer = createExcelBuffer([
+      defaultHeaders,
+      defaultProducts.map((cell) => (cell === "Pull" ? "Bandeau" : "")),
+    ])
+    const { products } = await parseExcel(excelBuffer, upload)
+    expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(true)
   })
 
   it("parses all invalid values", async () => {

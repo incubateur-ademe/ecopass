@@ -40,6 +40,31 @@ export enum ProductCategory {
   CaleçonTissé = "Caleçon (tissé)",
   BoxerSlipTricoté = "Boxer / Slip (tricoté)",
   MaillotDeBain = "Maillot de bain",
+  TaieOreiller = "Taie d'oreiller",
+  HousseProtection = "Housse de protection",
+  Drap = "Drap",
+  HousseCouette = "Housse de couette",
+  Couverture = "Couverture",
+  Serviette = "Serviette",
+  Peignoir = "Peignoir",
+  Tapis = "Tapis",
+  GantToilette = "Gant de toilette",
+  Nappe = "Nappe",
+  ServietteTable = "Serviette de table",
+  Torchon = "Torchon",
+  Serpillere = "Serpillère",
+  Tablier = "Tablier",
+  GantCuisine = "Gant de cuisine",
+  GigoteuseNonRembourree = "Gigoteuse non rembourrée",
+  Bonnet = "Bonnet",
+  Casquette = "Casquette",
+  Voile = "Voile",
+  Bandeau = "Bandeau",
+  Echarpe = "Écharpe",
+  CravateEtAccessoiresFormels = "Cravate et accessoires formels",
+  GantsEtMoufles = "Gants et moufles",
+  Ceinture = "Ceinture",
+  ToteBag = "Tote bag",
 }
 
 export enum AccessoryType {
@@ -47,6 +72,9 @@ export enum AccessoryType {
   ZipCourt = "Zip court",
   BoutonEnPlastique = "Bouton en plastique",
   BoutonEnMétal = "Bouton en métal",
+  Attache = "Attache",
+  BoucleEtOeillets = "Boucle et oeillets",
+  Velcro = "Velcro",
 }
 
 export enum Country {

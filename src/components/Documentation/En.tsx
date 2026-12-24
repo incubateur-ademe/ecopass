@@ -84,6 +84,81 @@ const En = () => {
             <li>
               <p>Swimsuit</p>
             </li>
+            <li>
+              <p>Pillowcase</p>
+            </li>
+            <li>
+              <p>Protective cover</p>
+            </li>
+            <li>
+              <p>Sheet</p>
+            </li>
+            <li>
+              <p>Duvet cover</p>
+            </li>
+            <li>
+              <p>Blanket</p>
+            </li>
+            <li>
+              <p>Towel</p>
+            </li>
+            <li>
+              <p>Bathrobe</p>
+            </li>
+            <li>
+              <p>Rug</p>
+            </li>
+            <li>
+              <p>Toilet glove</p>
+            </li>
+            <li>
+              <p>Tablecloth</p>
+            </li>
+            <li>
+              <p>Table napkin</p>
+            </li>
+            <li>
+              <p>Dish towel</p>
+            </li>
+            <li>
+              <p>Mop cloth</p>
+            </li>
+            <li>
+              <p>Apron</p>
+            </li>
+            <li>
+              <p>Kitchen glove</p>
+            </li>
+            <li>
+              <p>Non-padded sleeping bag</p>
+            </li>
+            <li>
+              <p>Beanie</p>
+            </li>
+            <li>
+              <p>Cap</p>
+            </li>
+            <li>
+              <p>Veil</p>
+            </li>
+            <li>
+              <p>Headband</p>
+            </li>
+            <li>
+              <p>Scarf</p>
+            </li>
+            <li>
+              <p>Tie and formal accessories</p>
+            </li>
+            <li>
+              <p>Gloves and mittens</p>
+            </li>
+            <li>
+              <p>Belt</p>
+            </li>
+            <li>
+              <p>Tote bag</p>
+            </li>
           </ul>
         </li>
         <li>
@@ -296,6 +371,21 @@ const En = () => {
         <li>
           <p>
             <b>Quantité de bouton en métal</b>: Metal button quantity
+          </p>
+        </li>
+        <li>
+          <p>
+            <b>Quantité d'attache</b>: Attachment quantity
+          </p>
+        </li>
+        <li>
+          <p>
+            <b>Quantité de boucle et oeillets</b>: Buckle and eyelet quantity
+          </p>
+        </li>
+        <li>
+          <p>
+            <b>Quantité de velcro</b>: Velcro quantity
           </p>
         </li>
       </ul>

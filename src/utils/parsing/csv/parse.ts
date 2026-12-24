@@ -15,6 +15,7 @@ import { encryptProductFields } from "../../encryption/encryption"
 import { checkHeaders, ColumnType, getBooleanValue, getNumberValue, getValue, trimsColumnValues } from "../parsing"
 import { hashProduct, ProductInformationForHash } from "../../encryption/hash"
 import { getProductConfidenceLevel } from "../../product/confidence"
+import { isRegulatory } from "../../product/category"
 
 type CSVRow = {
   info: { records: number }
@@ -168,7 +169,7 @@ export const parseCSV = async (buffer: Buffer, encoding: string | null, upload: 
               .filter((accessory) => accessory.id)
           : trimsColumnValues
               .map((key) => ({
-                id: getValue<AccessoryType>(allAccessories, key.replace("quantitede", "")),
+                id: getValue<AccessoryType>(allAccessories, key.replace(/^quantitede?/, "")),
                 quantity: getNumberValue(row.record[key]),
               }))
               .filter((trim) => trim.quantity !== undefined),
@@ -196,6 +197,7 @@ export const parseCSV = async (buffer: Buffer, encoding: string | null, upload: 
         error: mainComponentError ? "Composant principal doit valoir 'Oui' ou 'Non'" : null,
         url: null,
         category: null,
+        notRegulatory: !isRegulatory(rawProduct.product, rawProduct.trims),
         id: productId,
         score: null,
         standardized: null,

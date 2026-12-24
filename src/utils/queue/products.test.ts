@@ -32,6 +32,7 @@ describe("processProductsQueue", () => {
   })
 
   const mockProduct = {
+    notRegulatory: null,
     error: null,
     url: null,
     category: null,

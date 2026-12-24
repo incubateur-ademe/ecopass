@@ -13,6 +13,7 @@ import { FullUser } from "./user"
 import { encryptProductFields } from "../utils/encryption/encryption"
 import { ProductWithScoreBase } from "./product"
 import { ProductInformationAPI } from "../services/validation/api"
+import { accessoryMapping, materialMapping } from "../utils/ecobalyse/mappings"
 
 describe("Score DB integration", () => {
   let user: FullUser
@@ -152,8 +153,8 @@ describe("Score DB integration", () => {
       countryMaking: "FR",
       mass: 1,
       price: 100,
-      materials: [{ id: MaterialType.Viscose, share: 0.9 }],
-      trims: [{ id: AccessoryType.BoutonEnMétal, quantity: 1 }],
+      materials: [{ id: materialMapping[MaterialType.Viscose], share: 0.9 }],
+      trims: [{ id: accessoryMapping[AccessoryType.BoutonEnMétal], quantity: 1 }],
     }
     await createScore(user, product, [informations], [score], "test-hash", UploadType.API, ConfidenceLevel.High)
 
@@ -163,6 +164,77 @@ describe("Score DB integration", () => {
     })
     expect(createdScore).toBeDefined()
     expect(createdScore?.product).toBeDefined()
+    expect(createdScore?.product?.product?.notRegulatory).toBe(false)
+    expect(createdScore?.product?.product?.category).toBe(ProductCategory.Pull)
+    expect(createdScore?.product?.product?.upload).toBeDefined()
+    expect(createdScore?.product?.product?.upload.type).toBe(UploadType.API)
+    expect(createdScore?.product?.product?.status).toBe(Status.Done)
+    expect(createdScore?.product?.product?.internalReference).toBe("REF-123")
+  })
+
+  it("createScore should create a score and a non regulatory product with upload", async () => {
+    const score = {
+      score: 85.5,
+      standardized: 8.5,
+      acd: 2.73,
+      cch: 1589.45,
+      etf: 20654.8,
+      fru: 4289.7,
+      fwe: 0.106,
+      htc: 0.00000114,
+      htn: 0.0000849,
+      ior: 167.8,
+      ldu: 51743.2,
+      mru: 0.00423,
+      ozd: 0.00268,
+      pco: 1.548,
+      pma: 0.0000423,
+      swe: 0.459,
+      tre: 5.207,
+      wtu: 763.4,
+      durability: 0.67,
+      microfibers: 12.3,
+      outOfEuropeEOL: 1.2,
+      materials: 120,
+      transport: 25,
+      spinning: 8,
+      fabric: 4,
+      dyeing: 2,
+      making: 0.5,
+      usage: 0.3,
+      endOfLife: 0.1,
+      trims: 0.00012,
+    }
+
+    const product = {
+      gtins: ["2234567891001"],
+      internalReference: "REF-123",
+      brandId: "abf5acc4-fabc-4082-b49a-61b00b5cfcad",
+    }
+
+    const informations = {
+      product: ProductCategory.Bandeau,
+      declaredScore: 2222.63,
+      business: Business.Small,
+      numberOfReferences: 9000,
+      countryDyeing: "FR",
+      countryFabric: "FR",
+      countryMaking: "FR",
+      mass: 1,
+      price: 100,
+      materials: [{ id: materialMapping[MaterialType.Viscose], share: 0.9 }],
+      trims: [{ id: accessoryMapping[AccessoryType.BoutonEnMétal], quantity: 1 }],
+    }
+    await createScore(user, product, [informations], [score], "test-hash", UploadType.API, ConfidenceLevel.High)
+
+    const createdScore = await mockPrismaTest.score.findFirst({
+      where: { score: 85.5 },
+      include: { product: { include: { product: { include: { upload: true } } } } },
+    })
+    expect(createdScore).toBeDefined()
+    expect(createdScore?.product).toBeDefined()
+    expect(createdScore?.product?.product?.notRegulatory).toBe(true)
+    expect(createdScore?.product?.product?.category).toBe(ProductCategory.Bandeau)
     expect(createdScore?.product?.product?.upload).toBeDefined()
     expect(createdScore?.product?.product?.upload.type).toBe(UploadType.API)
     expect(createdScore?.product?.product?.status).toBe(Status.Done)
@@ -182,6 +254,7 @@ describe("Score DB integration", () => {
         gtins: ["GTIN-001"],
         createdAt: new Date(),
         category: ProductCategory.TShirtPolo,
+        notRegulatory: true,
         informations: [
           {
             categorySlug: ProductCategory.TShirtPolo,
@@ -241,6 +314,7 @@ describe("Score DB integration", () => {
         id: "product-1",
         internalReference: "REF-1",
         confidenceLevel: ConfidenceLevel.Low,
+        notRegulatory: true,
         score: 100,
         meanScore: 100,
         standardized: 80,

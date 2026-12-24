@@ -206,6 +206,7 @@ describe("parseCSV", () => {
     const csv = Buffer.from(`${accessoiresHeader}\n${product}`)
     const { products, informations, materials, accessories } = await parseCSV(csv, null, upload)
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(materials).toHaveLength(2)
     expect(accessories).toHaveLength(1)
 
@@ -229,6 +230,7 @@ describe("parseCSV", () => {
     const csv = Buffer.from(`${header}\n${product}`)
     const { products, informations, materials, accessories } = await parseCSV(csv, null, upload)
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(informations).toHaveLength(1)
     expect(informations[0].emptyTrims).toBe(false)
     expect(materials).toHaveLength(2)
@@ -240,10 +242,49 @@ describe("parseCSV", () => {
     const csv = Buffer.from(`${header}\n${product}`)
     const { products, informations, materials, accessories } = await parseCSV(csv, null, upload)
     expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(false)
     expect(informations).toHaveLength(1)
     expect(informations[0].emptyTrims).toBe(true)
     expect(materials).toHaveLength(2)
     expect(accessories).toHaveLength(0)
+  })
+
+  it("parses a valid CSV with extra trims", async () => {
+    const product = `"2234567891001;3234567891000","REF-123",Marque ID,"2222,63",chemise,"0,55",false,9000,100,large-business-with-services,ei-pp,"90,00 %",BD,ei-acrylique,"10,00 %",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,BD,BD,BD,substantive,"20,00 %",BD,false,"75,00%",,,,,1,2`
+    const csv = Buffer.from(`${header},"Quantité d'attache", "Quantité de velcro"\n${product}`)
+    const { products, informations, materials, accessories } = await parseCSV(csv, null, upload)
+
+    expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(true)
+    expect(informations).toHaveLength(1)
+    expect(informations[0].emptyTrims).toBe(false)
+    expect(materials).toHaveLength(2)
+    expect(accessories).toHaveLength(2)
+
+    const fullProducts = informations.map((information) => {
+      return {
+        ...information,
+        materials: materials.filter((material) => material.productId === information.id),
+        accessories: accessories.filter((accessory) => accessory.productId === information.id),
+        upload: {
+          createdBy: { organization: { name: "TestOrg", authorizedBy: [], brands: [] } },
+        },
+      }
+    })
+    const parsedProduct = decryptProductFields(fullProducts[0])
+    expect(parsedProduct.accessories[0].slug).toBe(AccessoryType.Attache)
+    expect(parsedProduct.accessories[0].quantity).toBe(1)
+    expect(parsedProduct.accessories[1].slug).toBe(AccessoryType.Velcro)
+    expect(parsedProduct.accessories[1].quantity).toBe(2)
+  })
+
+  it("parses a valid CSV with not regulatory category", async () => {
+    const product = `"2234567891001;3234567891000","REF-123",Marque ID,"2222,63",bandeau,"0,55",false,9000,100,large-business-with-services,ei-pp,"90,00 %",BD,ei-acrylique,"10,00 %",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,BD,BD,BD,substantive,"20,00 %",BD,false,"75,00%",,,,`
+    const csv = Buffer.from(`${header}\n${product}`)
+    const { products } = await parseCSV(csv, null, upload)
+
+    expect(products).toHaveLength(1)
+    expect(products[0].notRegulatory).toBe(true)
   })
 
   it("parses a valid CSV with semicolon", async () => {
