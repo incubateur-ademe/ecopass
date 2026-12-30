@@ -1,4 +1,5 @@
-import { Business, ProductCategory } from "../../types/Product"
+import { ProductCategory } from "../../types/Product"
+import { Business } from "../../types/Product"
 import Table from "../Table/Table"
 
 const Default = () => {

@@ -1,6 +1,6 @@
 import MyOrganization from "../components/Organization/MyOrganization"
+import type { UserOrganization } from "../db/user"
 import { OrganizationMember } from "../db/organization"
-import { UserOrganization } from "../db/user"
 
 const Organization = ({
   organization,

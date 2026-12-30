@@ -1,12 +1,13 @@
 "use client"
 
 import Table from "../../Table/Table"
-import type { AdminOrganizationMember } from "../../../db/organization"
+import { AdminOrganizationMember } from "../../../db/organization"
 import { Select } from "@codegouvfr/react-dsfr/Select"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { OrganizationRole, UserRole } from "@prisma/enums"
-import { changeMemberRole, changeOrganizationMemberRole } from "../../../serverFunctions/admin"
+import { changeOrganizationMemberRole } from "../../../serverFunctions/admin"
+import { changeMemberRole } from "../../../serverFunctions/admin"
 import { Alert } from "@codegouvfr/react-dsfr/Alert"
 
 const Users = ({ organizationId, users }: { organizationId: string; users: AdminOrganizationMember[] }) => {

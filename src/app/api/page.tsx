@@ -1,4 +1,5 @@
-import { getAPIKeys, getUserOrganization } from "../../db/user"
+import { getUserOrganization } from "../../db/user"
+import { getAPIKeys } from "../../db/user"
 import APIKey from "../../views/APIKey"
 import { tryAndGetSession } from "../../services/auth/redirect"
 import { redirect } from "next/navigation"

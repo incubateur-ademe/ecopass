@@ -1,4 +1,5 @@
-import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react"
+import { Dispatch } from "react"
+import { SetStateAction, useCallback, useEffect, useRef, useState } from "react"
 import styles from "./Progress.module.css"
 import PlayIcon from "../../Icons/play"
 import PauseIcon from "../../Icons/pause"

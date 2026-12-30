@@ -1,7 +1,7 @@
 import { auth } from "./auth"
 import { getUserOrganizationType } from "../../db/user"
 import { redirect } from "next/navigation"
-import type { Session } from "next-auth"
+import { Session } from "next-auth"
 import { OrganizationType, UserType } from "@prisma/enums"
 
 export async function tryAndGetSession(

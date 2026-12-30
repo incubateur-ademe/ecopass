@@ -2,7 +2,8 @@
 import Block from "../components/Block/Block"
 import { Input } from "@codegouvfr/react-dsfr/Input"
 import { ButtonsGroup } from "@codegouvfr/react-dsfr/ButtonsGroup"
-import { FormEvent, useCallback, useState } from "react"
+import { FormEvent } from "react"
+import { useCallback, useState } from "react"
 import { resetPassword } from "../serverFunctions/user"
 import Alert from "@codegouvfr/react-dsfr/Alert"
 

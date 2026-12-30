@@ -1,7 +1,7 @@
 import { Status } from "@prisma/enums"
 import { getSiretInfo } from "../serverFunctions/siret"
-import { organizationTypeByNaf } from "../utils/admin/nafs"
 import { prismaClient } from "./prismaClient"
+import { organizationTypeByNaf } from "../utils/admin/nafs"
 
 export const createOrganization = async (siret: string) => {
   const result = await getSiretInfo(siret)

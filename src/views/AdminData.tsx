@@ -1,5 +1,6 @@
 import { Export } from "@prisma/client"
 import Block from "../components/Block/Block"
+import AdminDataPageHeader from "../components/Admin/AdminDataPageHeader"
 import DGCCRFBrandProductsTable from "../components/Brand/DGCCRFBrandProductsTable"
 import { ProductFilters, Products } from "../db/product"
 import ExportsTable from "../components/Product/Export/ExportsTable"
@@ -27,8 +28,7 @@ const AdminData = ({
 }) => {
   return (
     <>
-      <Block>
-        <h1>Extraction des données</h1>
+      <AdminDataPageHeader>
         <DGCCRFBrandProductsTable
           userId={userId}
           products={products}
@@ -40,7 +40,7 @@ const AdminData = ({
           declarants={declarants}
           exports={exports}
         />
-      </Block>
+      </AdminDataPageHeader>
       {exports.length > 0 && (
         <Block>
           <h2 id='exports'>Vos exports de données</h2>

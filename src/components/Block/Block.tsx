@@ -1,7 +1,8 @@
 import classNames from "classnames"
 import { ReactNode } from "react"
 import styles from "./Block.module.css"
-import { Breadcrumb, BreadcrumbProps } from "@codegouvfr/react-dsfr/Breadcrumb"
+import { BreadcrumbProps } from "@codegouvfr/react-dsfr/Breadcrumb"
+import { Breadcrumb } from "@codegouvfr/react-dsfr/Breadcrumb"
 
 const Block = ({
   children,

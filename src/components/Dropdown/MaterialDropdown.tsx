@@ -1,4 +1,5 @@
-import { ForwardedRef, ReactNode, forwardRef } from "react"
+import { ForwardedRef, ReactNode } from "react"
+import { forwardRef } from "react"
 import Dropdown, { DropdownItem } from "./Dropdown"
 import { MaterialType } from "../../types/Product"
 import { materialMapping } from "../../utils/ecobalyse/mappings"

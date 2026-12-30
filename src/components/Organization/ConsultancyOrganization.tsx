@@ -1,10 +1,10 @@
-import { Tabs } from "@codegouvfr/react-dsfr/Tabs"
 import FollowedBrands from "./Brand/FollowedBrands"
-import { UserOrganization } from "../../db/user"
+import type { UserOrganization } from "../../db/user"
 import OtherBrands from "./Brand/OtherBrands"
 import OtherDelegations from "./Delegation/OtherDelegations"
 import { OrganizationMember } from "../../db/organization"
 import OrganizationMembers from "./OrganizationMembers"
+import { Tabs } from "@codegouvfr/react-dsfr/Tabs"
 
 const ConsultancyOrganization = ({
   organization,

@@ -7,10 +7,11 @@ import FiltersBar from "../components/Product/FiltersBar"
 import { Alert } from "@codegouvfr/react-dsfr/Alert"
 import Link from "next/link"
 import { OrganizationType } from "@prisma/enums"
-import { type ProductFilters } from "../db/product"
+import { ProductFilters } from "../db/product"
 import { Export } from "@prisma/client"
 import ExportsTable from "../components/Product/Export/ExportsTable"
 import { ProductCategory } from "../types/Product"
+import ProductsPageHeader from "../components/Products/ProductsPageHeader"
 
 const ProductsPage = ({
   page,
@@ -34,8 +35,7 @@ const ProductsPage = ({
   const total = productsCount.reduce((sum, item) => sum + item.count, 0)
   return (
     <>
-      <Block type='yellow'>
-        <h1>Mes produits déclarés</h1>
+      <ProductsPageHeader>
         {total > 0 ? (
           <>
             <p className='fr-mb-3w'>
@@ -59,7 +59,7 @@ const ProductsPage = ({
             }
           />
         )}
-      </Block>
+      </ProductsPageHeader>
       {total > 0 && (
         <Block>
           <FiltersBar

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useRef } from "react"
+import { useEffect, useMemo, useState } from "react"
 import SimpleValue, { EtiquetteSlug } from "./SimpleValue"
 import Disclaimer from "./Disclaimer"
 import Progress from "./Progress"

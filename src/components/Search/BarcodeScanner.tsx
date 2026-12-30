@@ -1,11 +1,12 @@
 "use client"
 
-import { useRef, useState, useEffect, useCallback } from "react"
+import { useRef } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { createModal } from "@codegouvfr/react-dsfr/Modal"
 import Button from "@codegouvfr/react-dsfr/Button"
 import styles from "./BarcodeScanner.module.css"
 import { useIsModalOpen } from "@codegouvfr/react-dsfr/Modal/useIsModalOpen"
-import type { Html5Qrcode } from "html5-qrcode"
+import { Html5Qrcode } from "html5-qrcode"
 
 const modal = createModal({
   id: "barcode-scanner-modal",

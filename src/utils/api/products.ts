@@ -6,13 +6,11 @@ import { createScore } from "../../db/score"
 import { updateAPIUse } from "../../db/user"
 import {
   multiComponentProductAPIValidation,
-  productAPIValidation,
   ProductInformationAPI,
   ProductMetadataAPI,
-  productsAPIValidation,
 } from "../../services/validation/api"
+import { productAPIValidation, productsAPIValidation } from "../../services/validation/api"
 import { scoreIsValid } from "../validation/score"
-import { organizationTypes } from "../organization/types"
 import { checkOldProduct } from "../../services/validation/oldProduct"
 import { hashProduct } from "../encryption/hash"
 import { getBrandById } from "../../db/brands"
@@ -23,6 +21,7 @@ import { getProductConfidenceLevel } from "../product/confidence"
 import { ProductCheckResult } from "../../services/validation/productCheckResult"
 import { isTestEnvironment } from "../test"
 import { shouldBrandUseNoGTIN } from "../organization/brands"
+import { organizationTypes } from "../organization/types"
 
 type ProductAndInformations = {
   product: ProductMetadataAPI & { gtins: string[] }

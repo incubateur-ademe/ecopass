@@ -1,5 +1,6 @@
 "use client"
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
+import { useEffect } from "react"
 
 const InfoTriScript = () => {
   const containerRef = useRef<HTMLDivElement | null>(null)

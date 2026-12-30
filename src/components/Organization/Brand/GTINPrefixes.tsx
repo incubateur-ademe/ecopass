@@ -1,14 +1,15 @@
 "use client"
 
 import Image from "next/image"
-import { UserOrganization } from "../../../db/user"
+import type { UserOrganization } from "../../../db/user"
 import styles from "./GTINPrefixes.module.css"
 import { Input } from "@codegouvfr/react-dsfr/Input"
 import { Button } from "@codegouvfr/react-dsfr/Button"
 import { useRouter } from "next/navigation"
 import Table from "../../Table/Table"
 import { addNewGTINPrefix, deleteGTINPrefix } from "../../../serverFunctions/organization"
-import { FormEvent, ReactNode, useState } from "react"
+import { FormEvent, ReactNode } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { Alert } from "@codegouvfr/react-dsfr/Alert"
 

@@ -1,15 +1,55 @@
 import { StartDsfrOnHydration } from "@codegouvfr/react-dsfr/next-app-router"
-import Products from "../../views/Products"
+import { Suspense } from "react"
+import ProductsView from "../../views/Products"
 import { PageProps } from "../../types/Next"
+import { OrganizationType } from "@prisma/enums"
 import { Metadata } from "next"
 import { getOrganizationProductsPageData } from "../../db/product"
 import { tryAndGetSession } from "../../services/auth/redirect"
 import HelpBanner from "../../components/Help/HelpBanner"
 import { getUserOrganizationType } from "../../db/user"
 import { getExportsByUserId } from "../../db/export"
+import ProductsPageHeader from "../../components/Products/ProductsPageHeader"
 
 export const metadata: Metadata = {
   title: "Mes produits - Affichage environnemental",
+}
+
+async function ProductsContent({
+  userId,
+  page,
+  filters,
+  organizationType,
+}: {
+  userId: string
+  page: number
+  filters: {
+    brandId?: string
+    category?: string
+    declarant?: string
+    dateFrom?: Date
+    dateTo?: Date
+    search?: string
+  }
+  organizationType?: OrganizationType
+}) {
+  const [{ brands, productsCount, categories, declarants }, exports] = await Promise.all([
+    getOrganizationProductsPageData(userId),
+    getExportsByUserId(userId),
+  ])
+
+  return (
+    <ProductsView
+      page={page}
+      productsCount={productsCount}
+      brands={brands}
+      filters={filters}
+      organizationType={organizationType}
+      categories={categories}
+      declarants={declarants}
+      exports={exports}
+    />
+  )
 }
 
 const ProductsPage = async ({ searchParams }: PageProps) => {
@@ -34,24 +74,17 @@ const ProductsPage = async ({ searchParams }: PageProps) => {
     search,
   }
 
-  const [{ brands, productsCount, categories, declarants }, exports] = await Promise.all([
-    getOrganizationProductsPageData(session.user.id),
-    getExportsByUserId(session.user.id),
-  ])
-
   return (
     <>
-      <StartDsfrOnHydration />
-      <Products
-        page={page}
-        productsCount={productsCount}
-        brands={brands}
-        filters={filters}
-        organizationType={organizationType}
-        categories={categories}
-        declarants={declarants}
-        exports={exports}
-      />
+      <Suspense
+        fallback={
+          <ProductsPageHeader>
+            <div>Chargement...</div>
+          </ProductsPageHeader>
+        }>
+        <StartDsfrOnHydration />
+        <ProductsContent userId={session.user.id} page={page} filters={filters} organizationType={organizationType} />
+      </Suspense>
       <HelpBanner organizationType={organizationType} />
     </>
   )

@@ -1,6 +1,6 @@
 import Table from "../../Table/Table"
+import type { UserOrganization } from "../../../db/user"
 import Alert from "@codegouvfr/react-dsfr/Alert"
-import { UserOrganization } from "../../../db/user"
 import Badge from "@codegouvfr/react-dsfr/Badge"
 import UpdateBrand from "./UpdateBrand"
 

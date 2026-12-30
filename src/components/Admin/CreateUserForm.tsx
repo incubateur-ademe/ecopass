@@ -1,5 +1,6 @@
 "use client"
-import { FormEvent, useState } from "react"
+import { FormEvent } from "react"
+import { useState } from "react"
 import Input from "@codegouvfr/react-dsfr/Input"
 import Select from "@codegouvfr/react-dsfr/Select"
 import Alert from "@codegouvfr/react-dsfr/Alert"
@@ -7,8 +8,8 @@ import { createUser, createUserAndOrganization } from "../../serverFunctions/adm
 import styles from "./CreateUserForm.module.css"
 import LoadingButton from "../Button/LoadingButton"
 import { OrganizationType } from "@prisma/enums"
-import { organizationTypes } from "../../utils/organization/types"
 import { Tabs } from "@codegouvfr/react-dsfr/Tabs"
+import { organizationTypes } from "../../utils/organization/types"
 
 const CreateUserForm = () => {
   const [loading, setLoading] = useState(false)

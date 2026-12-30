@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useRef } from "react"
+import { useEffect, useState } from "react"
 import ColumnEquivalent from "./ColumnEquivalent"
 import Equivalent from "./Equivalent"
 import { EtiquetteSlug } from "./SimpleValue"
