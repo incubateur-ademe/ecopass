@@ -1,5 +1,9 @@
 import { ProductCategory } from "../../types/Product"
 import { productMapping } from "../ecobalyse/mappings"
+import { AccessoryType } from "../../types/Product"
+import { simplifyValue } from "../parsing/parsing"
+import { productCategories } from "../types/productCategory"
+import { accessories } from "../types/accessory"
 
 export const BATCH_CATEGORY = "Lot de produits"
 
@@ -15,6 +19,56 @@ export const getProductCategory = (informations: { categorySlug: string | null; 
   return BATCH_CATEGORY
 }
 
+const regulatoryCategories = [
+  ProductCategory.Chemise,
+  ProductCategory.Jean,
+  ProductCategory.JupeRobe,
+  ProductCategory.ManteauVeste,
+  ProductCategory.PantalonShort,
+  ProductCategory.Pull,
+  ProductCategory.TShirtPolo,
+  ProductCategory.Chaussettes,
+  ProductCategory.CaleçonTissé,
+  ProductCategory.BoxerSlipTricoté,
+  ProductCategory.MaillotDeBain,
+] as string[]
+
+const regulatoryTrims = [
+  AccessoryType.ZipLong,
+  AccessoryType.ZipCourt,
+  AccessoryType.BoutonEnPlastique,
+  AccessoryType.BoutonEnMétal,
+] as string[]
+
+export const isRegulatory = (category: string | null, trims: { id: string }[]) => {
+  const categorySimplified = category ? simplifyValue(category) : ""
+  const mappedCategory = productCategories[categorySimplified] || null
+
+  return (
+    mappedCategory !== null &&
+    regulatoryCategories.includes(mappedCategory) &&
+    trims.every((trim) => {
+      const trimSimplified = trim.id ? simplifyValue(trim.id) : ""
+      const mappedTrim = accessories[trimSimplified] || null
+      return mappedTrim !== null && regulatoryTrims.includes(mappedTrim)
+    })
+  )
+}
+
+const availableIcons = [
+  ProductCategory.Chemise,
+  ProductCategory.Jean,
+  ProductCategory.JupeRobe,
+  ProductCategory.ManteauVeste,
+  ProductCategory.PantalonShort,
+  ProductCategory.Pull,
+  ProductCategory.TShirtPolo,
+  ProductCategory.Chaussettes,
+  ProductCategory.CaleçonTissé,
+  ProductCategory.BoxerSlipTricoté,
+  ProductCategory.MaillotDeBain,
+] as string[]
+
 export const getProductIcon = (categorySlug: string | null) => {
   if (categorySlug === null) {
     return undefined
@@ -24,7 +78,7 @@ export const getProductIcon = (categorySlug: string | null) => {
     return "batch"
   }
 
-  return productMapping[categorySlug as ProductCategory]
+  return availableIcons.includes(categorySlug) ? productMapping[categorySlug as ProductCategory] : undefined
 }
 
 export const countProductsByCategory = (products: { category: string | null }[]) =>

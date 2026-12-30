@@ -830,7 +830,6 @@ describe("API Ecobalyse", () => {
         method: "POST",
         url: "/textile/simulator/detailed",
         body: {
-          mainComponent: false,
           airTransportRatio: 0.1,
           business: "small-business",
           countryFabric: "IN",

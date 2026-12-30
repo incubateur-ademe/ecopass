@@ -151,8 +151,9 @@ describe("Product DB integration", () => {
       {
         products: [
           {
-            error: null,
+            notRegulatory: null,
             url: null,
+            error: null,
             category: null,
             hash: "test-hash",
             id: productId,
@@ -227,6 +228,7 @@ describe("Product DB integration", () => {
       {
         products: [
           {
+            notRegulatory: null,
             error: null,
             url: null,
             category: null,
@@ -584,6 +586,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: true,
               error: null,
               url: null,
               category: null,
@@ -636,6 +639,8 @@ describe("Product DB integration", () => {
       })
 
       expect(createdProduct).not.toBeNull()
+      expect(createdProduct?.category).toBe(ProductCategory.TShirtPolo)
+      expect(createdProduct?.notRegulatory).toBe(true)
       expect(createdProduct?.hash).toBe("unique-hash-001")
       expect(createdProduct?.informations).toHaveLength(1)
       expect(createdProduct?.informations[0].materials).toHaveLength(1)
@@ -676,6 +681,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -772,6 +778,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -871,6 +878,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -961,6 +969,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -1065,6 +1074,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -1168,6 +1178,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -1250,6 +1261,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -1353,6 +1365,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,
@@ -1455,6 +1468,7 @@ describe("Product DB integration", () => {
         {
           products: [
             {
+              notRegulatory: null,
               error: null,
               url: null,
               category: null,

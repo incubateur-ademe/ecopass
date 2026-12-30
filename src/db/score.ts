@@ -7,7 +7,7 @@ import { applyMeanScoreToProduct, ProductWithScore } from "./product"
 import { productWithScoreSelect } from "./product"
 import { prismaClient } from "./prismaClient"
 import { FullUser } from "./user"
-import { getProductCategory } from "../utils/product/category"
+import { getProductCategory, isRegulatory } from "../utils/product/category"
 
 export const createScore = async (
   user: FullUser,
@@ -31,6 +31,10 @@ export const createScore = async (
           data: {
             status: Status.Done,
             category,
+            notRegulatory: !isRegulatory(
+              category,
+              informations.flatMap((info) => info.trims).filter((trim) => trim !== undefined),
+            ),
             confidenceLevel,
             hash,
             brand: { connect: { id: product.brandId } },

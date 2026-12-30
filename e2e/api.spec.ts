@@ -2,7 +2,6 @@ import { test, expect } from "@playwright/test"
 import { login } from "./utils/login"
 import { exec } from "child_process"
 import { promisify } from "util"
-import { formatDate } from "../src/services/format"
 import { Status } from "@prisma/enums"
 import { updateManyProducts } from "./utils/product"
 import { ecobalyseVersion } from "../src/utils/ecobalyse/config"
@@ -125,6 +124,15 @@ test("declare my products by API", async ({ page }) => {
   // A first upload should succeed
   response = await page.request.post("http://localhost:3000/api/produits", {
     data: product,
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+    },
+  })
+  expect(response.status()).toBe(201)
+
+  // A not regulatory upload should succeed
+  response = await page.request.post("http://localhost:3000/api/produits", {
+    data: { ...product, gtins: ["1111111111116"], product: "bandeau", internalReference: "REF-101" },
     headers: {
       Authorization: `Bearer ${apiKey}`,
     },
@@ -305,7 +313,7 @@ test("declare my products by API", async ({ page }) => {
   await page.getByRole("link", { name: "Produits déclarés" }).click()
   await expect(page).toHaveURL(/.*\/produits/)
 
-  await expect(page.getByTestId("products-table").locator("table tbody tr")).toHaveCount(2)
+  await expect(page.getByTestId("products-table").locator("table tbody tr")).toHaveCount(3)
 
   await expect(page.getByTestId("products-table").locator("table tbody tr").nth(0).locator("td").nth(3)).toHaveText(
     "Lot de produits",
@@ -368,6 +376,24 @@ test("declare my products by API", async ({ page }) => {
     "1 755",
   )
 
+  await page.getByRole("link", { name: "Produits" }).click()
+  await expect(page.getByTestId("products-table").locator("table tbody tr").nth(2).locator("td").nth(3)).toHaveText(
+    "Bandeau",
+  )
+  await expect(page.getByTestId("products-table").locator("table tbody tr").nth(2).locator("td").nth(0)).toHaveText(
+    "REF-101",
+  )
+  await expect(page.getByTestId("products-table").locator("table tbody tr").nth(2).locator("td").nth(4)).toHaveText(
+    "1 476",
+  )
+  await page.getByTestId("products-table").locator("table tbody tr").nth(2).getByRole("link").click()
+  await expect(page.getByTestId("product-details")).toHaveText(
+    `Code-barres : 1111111111116Version Ecobalyse : ${ecobalyseVersion}`,
+  )
+  await expect(page.getByTestId("product-score")).toContainText(
+    "Coût environnemental : 1476 points d'impact, 868 pour 100g",
+  )
+
   response = await page.request.get("http://localhost:3000/api/produits", {
     headers: {
       Authorization: "Bearer nimps",
@@ -381,7 +407,7 @@ test("declare my products by API", async ({ page }) => {
     },
   })
   expect(response.status()).toBe(200)
-  expect((await response.json()).length).toBe(2)
+  expect((await response.json()).length).toBe(3)
 
   response = await page.request.get(`http://localhost:3000/api/produits?brandId=${product.brandId}`, {
     headers: {
@@ -389,7 +415,7 @@ test("declare my products by API", async ({ page }) => {
     },
   })
   expect(response.status()).toBe(200)
-  expect((await response.json()).length).toBe(1)
+  expect((await response.json()).length).toBe(2)
 
   await page.getByRole("link", { name: "API", exact: true }).click()
   await expect(page).toHaveURL(/.*\/api/)

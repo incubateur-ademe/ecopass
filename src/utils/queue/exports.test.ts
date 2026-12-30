@@ -55,6 +55,7 @@ describe("processExportsQueue", () => {
   } satisfies Awaited<ReturnType<typeof getFirstExport>>
 
   const mockProduct = {
+    notRegulatory: null,
     id: "product-1",
     category: ProductCategory.TShirtPolo,
     internalReference: "REF001",

@@ -54,4 +54,83 @@ export const productCategories: Record<string, ProductCategory> = {
   // Maillot de bain
   maillotdebain: ProductCategory.MaillotDeBain,
   swimsuit: ProductCategory.MaillotDeBain,
+
+  taieoreiller: ProductCategory.TaieOreiller,
+  taiedoreiller: ProductCategory.TaieOreiller,
+  pillowcase: ProductCategory.TaieOreiller,
+
+  houssedeprotection: ProductCategory.HousseProtection,
+  protectivecover: ProductCategory.HousseProtection,
+
+  drap: ProductCategory.Drap,
+  sheet: ProductCategory.Drap,
+
+  houssedecouette: ProductCategory.HousseCouette,
+  duvetcover: ProductCategory.HousseCouette,
+
+  couverture: ProductCategory.Couverture,
+  blanket: ProductCategory.Couverture,
+
+  serviette: ProductCategory.Serviette,
+  towel: ProductCategory.Serviette,
+
+  peignoir: ProductCategory.Peignoir,
+  bathrobe: ProductCategory.Peignoir,
+
+  tapis: ProductCategory.Tapis,
+  rug: ProductCategory.Tapis,
+
+  gantdetoilette: ProductCategory.GantToilette,
+  toiletglove: ProductCategory.GantToilette,
+
+  nappe: ProductCategory.Nappe,
+  tablecloth: ProductCategory.Nappe,
+
+  serviettedetable: ProductCategory.ServietteTable,
+  tablenapkin: ProductCategory.ServietteTable,
+
+  torchon: ProductCategory.Torchon,
+  dishtowel: ProductCategory.Torchon,
+
+  serpillere: ProductCategory.Serpillere,
+  mopcloth: ProductCategory.Serpillere,
+
+  tablier: ProductCategory.Tablier,
+  apron: ProductCategory.Tablier,
+
+  gantdecuisine: ProductCategory.GantCuisine,
+  kitchenglove: ProductCategory.GantCuisine,
+
+  gigoteusenonrembourree: ProductCategory.GigoteuseNonRembourree,
+  nonpaddedsleepingbag: ProductCategory.GigoteuseNonRembourree,
+
+  bonnet: ProductCategory.Bonnet,
+  beanie: ProductCategory.Bonnet,
+
+  casquette: ProductCategory.Casquette,
+  cap: ProductCategory.Casquette,
+
+  voile: ProductCategory.Voile,
+  veil: ProductCategory.Voile,
+
+  bandeau: ProductCategory.Bandeau,
+  headband: ProductCategory.Bandeau,
+
+  echarpe: ProductCategory.Echarpe,
+  scarf: ProductCategory.Echarpe,
+
+  cravateetaccessoiresformels: ProductCategory.CravateEtAccessoiresFormels,
+  cravateaccessoiresformels: ProductCategory.CravateEtAccessoiresFormels,
+  tieandformalaccessories: ProductCategory.CravateEtAccessoiresFormels,
+  tieformalaccessories: ProductCategory.CravateEtAccessoiresFormels,
+
+  gantsetmoufles: ProductCategory.GantsEtMoufles,
+  gantsmoufles: ProductCategory.GantsEtMoufles,
+  glovesandmittens: ProductCategory.GantsEtMoufles,
+  glovesmittens: ProductCategory.GantsEtMoufles,
+
+  ceinture: ProductCategory.Ceinture,
+  belt: ProductCategory.Ceinture,
+
+  totebag: ProductCategory.ToteBag,
 }

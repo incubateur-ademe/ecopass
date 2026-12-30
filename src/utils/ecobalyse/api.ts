@@ -120,6 +120,7 @@ export const computeEcobalyseScore = async (product: ProductInformationAPI) => {
     gtins: undefined,
     internalReference: undefined,
     declaredScore: undefined,
+    mainComponent: undefined,
   }
 
   const result = await runElmFunction<EcobalyseResponse>({
@@ -231,6 +232,31 @@ const reparationCosts: Record<string, number> = {
   calecon: 4,
   slip: 4,
   "maillot-de-bain": 15,
+  "taie-oreiller": 5,
+  "housse-de-protection": 30,
+  drap: 14,
+  "housse-de-couette": 25,
+  couverture: 30,
+  serviette: 10,
+  peignoir: 20,
+  tapis: 8,
+  "gant-de-toilette": 2,
+  nappe: 18,
+  "serviette-de-table": 6,
+  torchon: 3,
+  serpillere: 5,
+  tablier: 10,
+  "gant-de-cuisine": 7,
+  "gigoteuse-non-rembourree": 20,
+  bonnet: 10,
+  casquette: 10,
+  voile: 10,
+  bandeau: 10,
+  echarpe: 15,
+  "cravate-accessoires-formels": 10,
+  "gants-moufles": 5,
+  ceinture: 10,
+  "tote-bag": 5,
 }
 
 export const computeBatchInformations = <T extends ProductInformationAPI | ParsedProductInformationValidation>(

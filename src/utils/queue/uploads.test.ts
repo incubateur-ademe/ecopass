@@ -62,6 +62,7 @@ describe("processUploadsToQueue", () => {
   const mockParsedData = {
     products: [
       {
+        notRegulatory: null,
         error: null,
         url: null,
         category: null,

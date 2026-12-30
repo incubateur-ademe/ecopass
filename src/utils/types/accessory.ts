@@ -20,4 +20,12 @@ export const accessories: Record<string, AccessoryType> = {
   boutonenmetal: AccessoryType.BoutonEnMétal,
   metalbutton: AccessoryType.BoutonEnMétal,
   "0c903fc7279b43758cfaca8133b8e973": AccessoryType.BoutonEnMétal,
+
+  // Autres accessoires
+  attache: AccessoryType.Attache,
+  "770f702059544c2ca5ba4212b987835b": AccessoryType.Attache,
+  boucleetoeillets: AccessoryType.BoucleEtOeillets,
+  "14b7050f2e8643b0a19cebfc865f9beb": AccessoryType.BoucleEtOeillets,
+  velcro: AccessoryType.Velcro,
+  "530b2484012f4a6dab788d7458985712": AccessoryType.Velcro,
 }

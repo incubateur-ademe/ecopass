@@ -80,6 +80,9 @@ const headers = [
   "Quantité de bouton en plastique",
   "Quantité de zip long",
   "Quantité de zip court",
+  "Quantité d'attache",
+  "Quantité de boucle et oeillets",
+  "Quantité de velcro",
 ]
 
 export const exportDgccrfBrandProducts = async (userId: string, filters: ProductFilters) => {
@@ -131,6 +134,9 @@ export const exportDgccrfBrandProducts = async (userId: string, filters: Product
               plastic: "",
               zipLong: "",
               zipShort: "",
+              attache: "",
+              boucleEtOeillets: "",
+              velcro: "",
             }
 
             for (const accessory of decryptedProduct.accessories) {
@@ -147,6 +153,15 @@ export const exportDgccrfBrandProducts = async (userId: string, filters: Product
                   break
                 case AccessoryType.ZipCourt:
                   accessoryQuantities.zipShort = quantity
+                  break
+                case AccessoryType.Attache:
+                  accessoryQuantities.attache = quantity
+                  break
+                case AccessoryType.BoucleEtOeillets:
+                  accessoryQuantities.boucleEtOeillets = quantity
+                  break
+                case AccessoryType.Velcro:
+                  accessoryQuantities.velcro = quantity
                   break
                 default:
                   break
@@ -196,6 +211,9 @@ export const exportDgccrfBrandProducts = async (userId: string, filters: Product
               accessoryQuantities.plastic,
               accessoryQuantities.zipLong,
               accessoryQuantities.zipShort,
+              accessoryQuantities.attache,
+              accessoryQuantities.boucleEtOeillets,
+              accessoryQuantities.velcro,
             ]
           })
         }),
