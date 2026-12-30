@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useRef } from "react"
+import { useState, useEffect } from "react"
 import { Input } from "@codegouvfr/react-dsfr/Input"
 import Table from "../Table/Table"
 import Badge from "@codegouvfr/react-dsfr/Badge"

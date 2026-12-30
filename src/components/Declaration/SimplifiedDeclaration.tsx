@@ -1,13 +1,15 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useRef } from "react"
+import { useState } from "react"
 import Identification from "./Identification"
 import CalculationParameters from "./CalculationParameters"
 import Validation from "./Validation"
 import { Stepper } from "@codegouvfr/react-dsfr/Stepper"
 import styles from "./SimplifiedDeclaration.module.css"
 import { Tile } from "@codegouvfr/react-dsfr/Tile"
-import { createProductFromSimplifiedDeclaration, SimplifiedDeclarationData } from "../../serverFunctions/upload"
+import { createProductFromSimplifiedDeclaration } from "../../serverFunctions/upload"
+import { SimplifiedDeclarationData } from "../../serverFunctions/upload"
 import { Audience } from "@prisma/enums"
 
 const steps: Record<number, string> = {

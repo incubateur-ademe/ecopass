@@ -1,5 +1,5 @@
-import { UserOrganization } from "../../../db/user"
 import Brands from "./Brands"
+import type { UserOrganization } from "../../../db/user"
 import NewBrand from "./NewBrand"
 
 const MyBrands = ({ organization, isAdmin }: { organization: UserOrganization; isAdmin: boolean }) => {

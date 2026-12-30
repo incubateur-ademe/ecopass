@@ -3,18 +3,18 @@ import Informations from "../components/Dgccrf/Informations"
 import Header from "../components/Organization/Header"
 import Links from "../components/Organization/Links"
 import { Organization } from "../db/organization"
+import OrganizationDetailPageHeader from "../components/Organization/OrganizationDetailPageHeader"
 
 const OrganizationDetail = ({ organization, isAdmin }: { organization: Organization; isAdmin: boolean }) => {
   return (
     <>
-      <Block
-        type='yellow'
+      <OrganizationDetailPageHeader
         breadCrumbs={{
           currentPageLabel: organization.displayName,
           segments: [{ linkProps: { href: "/" }, label: "Accueil" }],
         }}>
         <Header organization={organization} isAdmin={isAdmin} />
-      </Block>
+      </OrganizationDetailPageHeader>
       <Block>
         <Links organization={organization} />
       </Block>

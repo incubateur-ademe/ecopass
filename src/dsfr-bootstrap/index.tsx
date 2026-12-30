@@ -1,5 +1,6 @@
 "use client"
-import { DsfrProviderBase, type DsfrProviderProps, StartDsfrOnHydration } from "@codegouvfr/react-dsfr/next-app-router"
+import { DsfrProviderProps } from "@codegouvfr/react-dsfr/next-app-router"
+import { DsfrProviderBase, StartDsfrOnHydration } from "@codegouvfr/react-dsfr/next-app-router"
 import { defaultColorScheme } from "./defaultColorScheme"
 import Link from "next/link"
 

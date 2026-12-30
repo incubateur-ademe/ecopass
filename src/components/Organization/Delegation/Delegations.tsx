@@ -1,5 +1,5 @@
 import Table from "../../Table/Table"
-import { UserOrganization } from "../../../db/user"
+import type { UserOrganization } from "../../../db/user"
 import DeleteDelegation from "./DeleteDelegation"
 
 const Delegations = ({

@@ -1,4 +1,4 @@
-import Block from "../components/Block/Block"
+import SimplifiedDeclarationPageHeader from "../components/SimplifiedDeclaration/SimplifiedDeclarationPageHeader"
 import SimplifiedDeclaration from "../components/Declaration/SimplifiedDeclaration"
 import { getAllAvailableBrands } from "../db/brands"
 import HelpBanner from "../components/Help/HelpBanner"
@@ -8,10 +8,9 @@ const SimplifiedDeclarationView = async ({ gtin }: { gtin?: string }) => {
 
   return (
     <>
-      <Block>
-        <h1>Nouvelle déclaration : via formulaire simplifié</h1>
+      <SimplifiedDeclarationPageHeader>
         <SimplifiedDeclaration brands={brands} gtin={gtin} />
-      </Block>
+      </SimplifiedDeclarationPageHeader>
       <HelpBanner />
     </>
   )

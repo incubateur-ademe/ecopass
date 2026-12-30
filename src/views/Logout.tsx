@@ -1,6 +1,7 @@
 "use client"
 
-import { signOut, useSession } from "next-auth/react"
+import { useSession } from "next-auth/react"
+import { signOut } from "next-auth/react"
 import { useEffect } from "react"
 import { performLogout } from "../utils/auth/logoutHelpers"
 

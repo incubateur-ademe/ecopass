@@ -1,7 +1,7 @@
 "use client"
 
 import { Badge } from "@codegouvfr/react-dsfr/Badge"
-import { UserOrganization } from "../../../db/user"
+import type { UserOrganization } from "../../../db/user"
 import Table from "../../Table/Table"
 import { Button } from "@codegouvfr/react-dsfr/Button"
 import BrandAutocomplete from "../../Declaration/BrandAutocomplete"

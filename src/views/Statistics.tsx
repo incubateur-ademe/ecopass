@@ -3,6 +3,7 @@ import { Badge } from "@codegouvfr/react-dsfr/Badge"
 import { Card } from "@codegouvfr/react-dsfr/Card"
 import Metabase from "../components/Stats/Metabase"
 import styles from "./Statistics.module.css"
+import StatsPageHeader from "../components/Stats/StatsPageHeader"
 
 type Token = {
   type: "dashboard" | "question"
@@ -18,12 +19,7 @@ const Statistics = ({
 }) => {
   return (
     <>
-      <Block
-        breadCrumbs={{
-          currentPageLabel: "Statistiques",
-          segments: [{ linkProps: { href: "/" }, label: "Accueil" }],
-        }}>
-        <h1>Statistiques du coût environnemental des produits textiles</h1>
+      <StatsPageHeader>
         <p>Suivez le nombre de produits et de marques déclarés sur le portail.</p>
         <h2 className='fr-mt-4w'>Chiffres généraux</h2>
         <div className={styles.metabaseGeneral}>
@@ -56,7 +52,7 @@ const Statistics = ({
           }}
           enlargeLink
         />
-      </Block>
+      </StatsPageHeader>
     </>
   )
 }

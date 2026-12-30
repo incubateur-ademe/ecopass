@@ -2,11 +2,11 @@
 import Alert from "@codegouvfr/react-dsfr/Alert"
 import Block from "../Block/Block"
 import Table from "../Table/Table"
-import { organizationTypes } from "../../utils/organization/types"
 import { OrganizationType } from "@prisma/enums"
 import Badge from "@codegouvfr/react-dsfr/Badge"
 import { OrganizationAndBrands } from "../../serverFunctions/dgccrf"
 import Button from "@codegouvfr/react-dsfr/Button"
+import { organizationTypes } from "../../utils/organization/types"
 
 const SearchResult = ({ organizations, brands }: OrganizationAndBrands) => {
   const totalResults = organizations.length + brands.length

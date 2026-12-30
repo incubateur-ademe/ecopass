@@ -3,7 +3,7 @@
 import {
   getOrganizationProductsByUserIdAndFilters,
   getOrganizationProductsCountByUserIdAndFilters,
-  type ProductFilters,
+  ProductFilters,
 } from "../../db/product"
 import { auth } from "../../services/auth/auth"
 import Alert from "@codegouvfr/react-dsfr/Alert"

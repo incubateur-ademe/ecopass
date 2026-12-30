@@ -5,7 +5,6 @@ import Table from "../Table/Table"
 import { Pagination } from "@codegouvfr/react-dsfr/Pagination"
 import { formatDate } from "../../services/format"
 import SearchInput from "../Search/SearchInput"
-import Block from "../Block/Block"
 import Image from "next/image"
 import styles from "./BrandsList.module.css"
 import Badge from "@codegouvfr/react-dsfr/Badge"
@@ -13,6 +12,8 @@ import Link from "next/link"
 import { BrandWithStats } from "../../db/brands"
 import { useRouter } from "next/navigation"
 import { Alert } from "@codegouvfr/react-dsfr/Alert"
+import BrandsPageHeader from "./BrandsPageHeader"
+import Block from "../Block/Block"
 
 const getSearchParams = (search: string, newPage?: number) => {
   const params = new URLSearchParams()
@@ -69,13 +70,7 @@ const BrandsList = ({
 
   return (
     <>
-      <Block
-        type='yellow'
-        breadCrumbs={{
-          currentPageLabel: "Marques",
-          segments: [{ linkProps: { href: "/" }, label: "Accueil" }],
-        }}>
-        <h1>Liste des marques</h1>
+      <BrandsPageHeader>
         <div className={styles.headerContainer}>
           <div className={styles.content}>
             <SearchInput
@@ -96,7 +91,7 @@ const BrandsList = ({
           </div>
           <Image src='/images/information.png' alt='Information' width={200} height={200} className={styles.image} />
         </div>
-      </Block>
+      </BrandsPageHeader>
       {filteredBrands.length > 0 && (
         <Block>
           <div data-testid='search-results-table'>

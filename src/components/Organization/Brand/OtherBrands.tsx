@@ -1,5 +1,5 @@
 import Alert from "@codegouvfr/react-dsfr/Alert"
-import { UserOrganization } from "../../../db/user"
+import type { UserOrganization } from "../../../db/user"
 import Brands from "./Brands"
 
 const OtherBrands = ({ organization }: { organization: UserOrganization }) => {

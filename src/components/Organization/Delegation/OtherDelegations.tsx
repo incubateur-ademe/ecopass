@@ -1,5 +1,5 @@
 import Alert from "@codegouvfr/react-dsfr/Alert"
-import { UserOrganization } from "../../../db/user"
+import type { UserOrganization } from "../../../db/user"
 import Delegations from "./Delegations"
 import Badge from "@codegouvfr/react-dsfr/Badge"
 import styles from "./OtherDelegations.module.css"

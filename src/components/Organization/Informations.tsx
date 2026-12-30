@@ -1,10 +1,10 @@
 import Badge from "@codegouvfr/react-dsfr/Badge"
-import { UserOrganization } from "../../db/user"
+import type { UserOrganization } from "../../db/user"
 import styles from "./Informations.module.css"
-import { organizationTypeByNaf } from "../../utils/admin/nafs"
 import Link from "next/link"
-import { organizationTypes } from "../../utils/organization/types"
 import OrganizationName from "./OrganizationName"
+import { organizationTypes } from "../../utils/organization/types"
+import { organizationTypeByNaf } from "../../utils/admin/nafs"
 
 const Informations = ({ organization, isAdmin }: { organization: UserOrganization; isAdmin: boolean }) => {
   return (

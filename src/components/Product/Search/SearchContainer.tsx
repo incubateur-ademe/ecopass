@@ -8,6 +8,7 @@ import SearchActions from "./SearchActions"
 import SearchResults from "./SearchResults"
 import styles from "./SearchContainer.module.css"
 import Image from "next/image"
+import SearchPageHeader from "../../Search/SearchPageHeader"
 
 const SearchContainer = ({
   page,
@@ -59,8 +60,7 @@ const SearchContainer = ({
 
   return (
     <>
-      <Block type='yellow'>
-        <h1>Recherchez un produit par marque, code-barres ou catégorie</h1>
+      <SearchPageHeader>
         <div className={styles.filter}>
           <div className={styles.box}>
             <SearchFilters
@@ -77,7 +77,7 @@ const SearchContainer = ({
           </div>
           <Image src='/images/searchicon.svg' alt='' width={252} height={175} />
         </div>
-      </Block>
+      </SearchPageHeader>
       <Block>
         <h2>Résultats de recherche</h2>
         <SearchResults

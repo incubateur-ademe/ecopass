@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
+import { useEffect } from "react"
 
 const ImpactCo2Script = ({ value }: { value: number }) => {
   const containerRef = useRef<HTMLDivElement>(null)

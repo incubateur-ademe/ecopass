@@ -12,7 +12,8 @@ import { getProductIcon } from "../../utils/product/category"
 import FiltersBar from "../Product/FiltersBar"
 import { Export } from "@prisma/client"
 import ExportProducts from "../Product/Export/ExportProducts"
-import { usePathname, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { getDeclarant } from "../../utils/product/declarant"
 
 const DGCCRFBrandProductsTable = ({

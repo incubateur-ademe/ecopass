@@ -1,8 +1,8 @@
 import { Organization } from "../../db/organization"
-import { organizationTypes } from "../../utils/organization/types"
 import styles from "./Header.module.css"
 import AdminForm from "./Admin/AdminForm"
 import AdminUsers from "./Admin/AdminUsers"
+import { organizationTypes } from "../../utils/organization/types"
 
 const Header = ({ organization, isAdmin }: { organization: Organization; isAdmin: boolean }) => {
   return (

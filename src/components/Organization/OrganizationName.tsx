@@ -1,6 +1,6 @@
 "use client"
 import Input from "@codegouvfr/react-dsfr/Input"
-import { UserOrganization } from "../../db/user"
+import type { UserOrganization } from "../../db/user"
 import styles from "./OrganizationName.module.css"
 import { useEffect, useState } from "react"
 import { updateDisplayName } from "../../serverFunctions/organization"

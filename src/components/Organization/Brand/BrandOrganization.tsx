@@ -1,5 +1,5 @@
-import { UserOrganization } from "../../../db/user"
 import MyBrands from "./MyBrands"
+import type { UserOrganization } from "../../../db/user"
 import NewDelegation from "../Delegation/NewDelegation"
 import Delegations from "../Delegation/Delegations"
 import NewDelegationModal from "../Delegation/NewDelegationModal"

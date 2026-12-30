@@ -1,4 +1,5 @@
-import { ForwardedRef, ReactNode, forwardRef, useEffect, useId, useMemo, useRef, useState } from "react"
+import { ForwardedRef, ReactNode, forwardRef, useRef } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
 import Input from "@codegouvfr/react-dsfr/Input"
 import Fuse from "fuse.js"
 import classNames from "classnames"

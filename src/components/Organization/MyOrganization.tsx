@@ -1,11 +1,11 @@
 import { OrganizationType } from "@prisma/enums"
-import { UserOrganization } from "../../db/user"
-import Block from "../Block/Block"
+import type { UserOrganization } from "../../db/user"
 import BrandOrganization from "./Brand/BrandOrganization"
 import ConsultancyOrganization from "./ConsultancyOrganization"
 import Informations from "./Informations"
 import OtherOrganization from "./OtherOrganization"
 import { OrganizationMember } from "../../db/organization"
+import OrganizationPageHeader from "./OrganizationPageHeader"
 
 const MyOrganization = ({
   organization,
@@ -19,8 +19,7 @@ const MyOrganization = ({
   brands: { id: string; name: string }[]
 }) => {
   return (
-    <Block>
-      <h1>Mon organisation</h1>
+    <OrganizationPageHeader>
       <div className='fr-grid-row fr-grid-row--gutters'>
         <div className='fr-col-12 fr-col-md-4'>
           <Informations organization={organization} isAdmin={isAdmin} />
@@ -38,7 +37,7 @@ const MyOrganization = ({
           ) : null}
         </div>
       </div>
-    </Block>
+    </OrganizationPageHeader>
   )
 }
 

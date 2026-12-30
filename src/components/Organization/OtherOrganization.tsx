@@ -1,5 +1,5 @@
-import { UserOrganization } from "../../db/user"
 import { OrganizationMember } from "../../db/organization"
+import type { UserOrganization } from "../../db/user"
 import OrganizationMembers from "./OrganizationMembers"
 import { Tabs } from "@codegouvfr/react-dsfr/Tabs"
 import FollowedBrands from "./Brand/FollowedBrands"
